@@ -8,6 +8,7 @@ the answer; `expect` lists strings the answer must contain (a nested list means 
 """
 
 import json
+import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -76,9 +77,14 @@ def contains_expected(text: str, expect: tuple) -> bool:
     def normal(s: str) -> str:
         return " ".join(s.lower().replace(",", "").split())
 
+    def found(option: str) -> bool:
+        # "1" must not match "10", nor "one" match "none". Longer words may take an ending.
+        end = r"(?!\w)" if len(option) <= 3 else ""
+        return re.search(rf"(?<!\w){re.escape(normal(option))}{end}", text) is not None
+
     text = normal(text)
     groups = [[e] if isinstance(e, str) else e for e in expect]
-    return all(any(normal(option) in text for option in group) for group in groups)
+    return all(any(found(option) for option in group) for group in groups)
 
 
 def score_answers(

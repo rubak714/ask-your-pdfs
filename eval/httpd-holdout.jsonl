@@ -1,0 +1,38 @@
+{"question": "For how many seconds does a digest authentication nonce stay valid?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [465, 1105], "expect": ["300"]}
+{"question": "What Brotli compression quality is used if I do not set one?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [559, 1107], "expect": ["5"]}
+{"question": "What is the longest time a document may stay in the cache by default?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [574, 1108], "expect": [["86400", "one day", "1 day", "24 hours"]]}
+{"question": "Why does mod_cgid use a separate daemon to start CGI scripts?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [590], "expect": [["fork"]]}
+{"question": "Which ports can clients reach through the proxy with CONNECT by default?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [828, 1104], "expect": ["443", "563"]}
+{"question": "Which kind of FastCGI backend does the proxy assume by default?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [834], "expect": ["FPM"]}
+{"question": "Which factor is used to work out an expiry date from the Last-Modified date?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [573, 1108], "expect": ["0.1"]}
+{"question": "How much of its lifetime is left when a managed certificate gets renewed?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [757, 1116], "expect": ["33"]}
+{"question": "How many internal redirects are allowed before the server gives up on a request?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [415, 1114], "expect": ["10"]}
+{"question": "How many entries does the HTTP/2 server push diary hold by default?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [659, 1112], "expect": ["256"]}
+{"question": "What is the user tracking cookie called by default?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [975, 1109], "expect": ["Apache"]}
+{"question": "How many typing mistakes in a file name can the spelling module correct?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [919], "expect": [["one", "1"]]}
+{"question": "Which request header is checked to stop other sites from embedding my images?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [165, 166, 877], "expect": [["Referer"]]}
+{"question": "Which program turns the IP addresses in a finished log file into host names?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [5, 68, 310, 344], "expect": ["logresolve"]}
+{"question": "How can I check my configuration files for mistakes without starting the server?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [42, 312, 318], "expect": [["configtest", "-t"]]}
+{"question": "Which httpd option lists the loaded static and shared modules?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [312], "expect": ["-M"]}
+{"question": "What must AllowOverride be set to so that ErrorDocument works in a .htaccess file?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [88, 399], "expect": ["FileInfo"]}
+{"question": "How do I switch off .htaccess files completely?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [257, 259, 357], "expect": ["AllowOverride None"]}
+{"question": "How must an IPv6 address be written in a Listen directive?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [91, 441, 989], "expect": ["bracket"]}
+{"question": "Which virtual host answers when none of the names match the request?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [130, 131, 441], "expect": ["first"]}
+{"question": "What does a hyphen mean in an access log entry?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [68], "expect": ["not available"]}
+{"question": "How long does an ident lookup wait before it times out?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [664, 1112], "expect": ["30"]}
+{"question": "How often does the server retry a failed LDAP request?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [703, 1114], "expect": ["3"]}
+{"question": "What do I have to do after changing a file that is held open by CacheFile?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [632, 633], "expect": ["restart"]}
+{"question": "How many byte ranges may a request ask for before the whole file is sent instead?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [422, 1116], "expect": ["200"]}
+{"question": "What is the size limit for an XML request body by default?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [417, 1114], "expect": ["1000000"]}
+{"question": "Why do I need root privileges to start the server on port 80?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [37], "expect": [["1024", "privileged"]]}
+{"question": "What is written to the access log with %b when no content was returned?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [69], "expect": ["-"]}
+{"question": "How large may the free memory kept by each allocator get, in KBytes, by default?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [991, 1115], "expect": ["2048"]}
+{"question": "How long is the queue of pending connections by default?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [990], "expect": ["511"]}
+{"question": "When was version 2.6 of the server released?", "answerable": false}
+{"question": "What is the default administrator password of the server?", "answerable": false}
+{"question": "How many developers work on the Apache HTTP Server?", "answerable": false}
+{"question": "How do I configure health checks in HAProxy?", "answerable": false}
+{"question": "What does a commercial license for the server cost?", "answerable": false}
+{"question": "How do I set worker_connections?", "answerable": false}
+{"question": "Which Windows 11 build is required to run the server?", "answerable": false}
+{"question": "How do I deploy the server with Docker Compose?", "answerable": false}

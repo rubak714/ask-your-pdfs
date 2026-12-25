@@ -50,6 +50,8 @@ def test_expected_answers():
     assert contains_expected("It is 1,000,000 bytes", ("1000000",))
     assert contains_expected("Ten years", (["10 years", "ten years"],))
     assert not contains_expected("Five", ("ten",))
+    assert not contains_expected("Up to 10", ("1",))
+    assert contains_expected("It forks a child. Use -t.", ("fork", "-t"))
 
 
 def test_retrieval_score():
