@@ -1,0 +1,276 @@
+{
+  "retrieval_ranks": {
+    "vector": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "keyword": [
+      1,
+      5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hybrid": [
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "answers": [
+    {
+      "question": "How many days of paid leave do full-time staff get?",
+      "answerable": true,
+      "answer": "Full-time employees receive 29 days of paid leave per calendar year [1].",
+      "found": true,
+      "cited": [
+        [
+          "employee-handbook.pdf",
+          2
+        ]
+      ],
+      "seconds": 14.3,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "Until when can I use leave days left over from last year?",
+      "answerable": true,
+      "answer": "Leave days left over from last year expire on 31 March [2].",
+      "found": true,
+      "cited": [
+        [
+          "employee-handbook.pdf",
+          2
+        ]
+      ],
+      "seconds": 8.7,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "From which day of illness do I need a doctor's certificate?",
+      "answerable": true,
+      "answer": "From the fourth calendar day of illness, a doctor's certificate is needed [1].",
+      "found": true,
+      "cited": [
+        [
+          "employee-handbook.pdf",
+          3
+        ]
+      ],
+      "seconds": 10.3,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "How much does the company pay towards my home desk?",
+      "answerable": true,
+      "answer": "The company pays 350 euros towards a home desk, chair, or screen. [1]",
+      "found": true,
+      "cited": [
+        [
+          "employee-handbook.pdf",
+          4
+        ]
+      ],
+      "seconds": 12.2,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "What is the hotel limit per night in a capital city?",
+      "answerable": true,
+      "answer": "The hotel limit per night in a capital city is 170 euros [1].",
+      "found": true,
+      "cited": [
+        [
+          "employee-handbook.pdf",
+          5
+        ]
+      ],
+      "seconds": 11.4,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "How long is the notice period after probation?",
+      "answerable": true,
+      "answer": "The notice period after probation is two months to the end of a month [1].",
+      "found": true,
+      "cited": [
+        [
+          "employee-handbook.pdf",
+          6
+        ]
+      ],
+      "seconds": 7.3,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "Which dishwasher program does not dry the dishes?",
+      "answerable": true,
+      "answer": "The Quick 45 program does not dry the dishes [2].",
+      "found": true,
+      "cited": [
+        [
+          "dishwasher-manual.pdf",
+          2
+        ]
+      ],
+      "seconds": 10.3,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "What does error E24 mean?",
+      "answerable": true,
+      "answer": "Error E24 means water does not drain. This requires cleaning the filter and checking the drain hose for a blockage [1].",
+      "found": true,
+      "cited": [
+        [
+          "dishwasher-manual.pdf",
+          4
+        ]
+      ],
+      "seconds": 11.8,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "How long is the warranty on the motor?",
+      "answerable": true,
+      "answer": "The warranty on the motor is ten years [1].",
+      "found": true,
+      "cited": [
+        [
+          "dishwasher-manual.pdf",
+          5
+        ]
+      ],
+      "seconds": 9.1,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "When is the lift out of service?",
+      "answerable": true,
+      "answer": "The lift is out of service from 7 April to 25 April [1].",
+      "found": true,
+      "cited": [
+        [
+          "tenant-notice-scan.pdf",
+          1
+        ]
+      ],
+      "seconds": 10.4,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "Who gets my key if I am not home for the boiler inspection?",
+      "answerable": true,
+      "answer": "If you are not home for the boiler inspection, you should leave a key with the caretaker, Mr Okafor, in room 0.03 [1].",
+      "found": true,
+      "cited": [
+        [
+          "tenant-notice-scan.pdf",
+          1
+        ]
+      ],
+      "seconds": 11.6,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "How much is the heating advance payment from May?",
+      "answerable": true,
+      "answer": "From 1 May, the monthly advance payment for heating rises from 85 euros to 97 euros [1]. Therefore, the heating advance payment from May is 97 euros [1].",
+      "found": true,
+      "cited": [
+        [
+          "tenant-notice-scan.pdf",
+          1
+        ]
+      ],
+      "seconds": 10.1,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "What is the company's revenue?",
+      "answerable": false,
+      "answer": "I could not find that in your files.",
+      "found": false,
+      "cited": [],
+      "seconds": 5.8,
+      "correct": true
+    },
+    {
+      "question": "How loud is the dishwasher in decibels?",
+      "answerable": false,
+      "answer": "I could not find that in your files.",
+      "found": false,
+      "cited": [],
+      "seconds": 6.3,
+      "correct": true
+    },
+    {
+      "question": "When does the garbage collection come?",
+      "answerable": false,
+      "answer": "I could not find that in your files.",
+      "found": false,
+      "cited": [],
+      "seconds": 5.9,
+      "correct": true
+    },
+    {
+      "question": "How many bonus payments do employees receive?",
+      "answerable": false,
+      "answer": "I could not find that in your files.",
+      "found": false,
+      "cited": [],
+      "seconds": 7.2,
+      "correct": true
+    }
+  ]
+}

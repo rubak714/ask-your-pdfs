@@ -35,7 +35,7 @@ ordinary hardware, and has to show where its answers come from.
 You need Python 3.11 or newer, [Ollama](https://ollama.com/download), and about 4 GB of free disk space.
 
 ```bash
-ollama pull llama3.2:3b
+ollama pull qwen3:4b-instruct-2507-q4_K_M
 ollama pull nomic-embed-text
 
 git clone https://github.com/rubak714/ask-your-pdfs.git
@@ -49,7 +49,7 @@ askpdf ask "What does error E24 mean?"
 ```
 
 ```text
-Error E24: water does not drain. [1]
+Error E24 means water does not drain. This requires cleaning the filter and checking the drain hose for a blockage [1].
 
 Sources
   [1] dishwasher-manual.pdf, page 4
@@ -77,41 +77,53 @@ askpdf serve                     # http://127.0.0.1:8000
 ## 📊 By the numbers
 
 The test file is the [Apache HTTP Server manual](https://archive.apache.org/dist/httpd/docs/):
-1,125 pages, 3,536 chunks. The questions are in [`eval/httpd.jsonl`](eval/httpd.jsonl): 30 with
-a known page and answer, and 8 that the manual cannot answer.
+1,125 pages, 3,536 chunks. There are two question sets, each with 30 questions that have a known
+page and answer, and 8 that the manual cannot answer:
 
-**Is the right page found?** (30 questions)
+- **[First set](eval/httpd.jsonl):** used while improving the tool, so its results flatter it.
+- **[New set](eval/httpd-holdout.jsonl):** written and committed before the current model was chosen,
+  then run once per model. These are the numbers to trust.
+
+**Is the right page found?** (30 new questions)
 
 | Search | Right page first | In top 3 | In top 5 | MRR@10 |
 | --- | --- | --- | --- | --- |
-| By meaning only | 70% | 87% | 90% | 0.79 |
-| By keyword only | 57% | 83% | 93% | 0.71 |
-| **Both, merged (used here)** | **77%** | **90%** | **93%** | **0.84** |
+| By meaning only | 70% | 83% | 90% | 0.79 |
+| By keyword only | 53% | 87% | 97% | 0.69 |
+| **Both, merged (used here)** | **77%** | **97%** | **97%** | **0.87** |
 
 MRR is the average of 1 divided by the position of the first right result, so 1.00 means always first.
 
-**Is the answer right?** (all 38 questions, `llama3.2:3b`)
+**Is the answer right?**
 
-| Measure | Result |
-| --- | --- |
-| Answer contains the expected fact | 21 of 30 (70%) |
-| Answer cites a right page | 24 of 30 (80%) |
-| Says "not found" when the manual has no answer | 8 of 8 |
-| Typical time per answer on 4 CPU cores, no GPU | 12 s |
+| | Llama 3.2 3B | **Qwen3 4B (default)** |
+| --- | --- | --- |
+| Correct, new questions | 24 of 30 | **26 of 30** |
+| Correct, first set | 21 of 30 | **27 of 30** |
+| Cites a right page, new questions | 27 of 30 | **28 of 30** |
+| Says "not found" when there is no answer, new questions | 8 of 8 | **8 of 8** |
+| Typical time per new question, 4 CPU cores, no GPU | 15 s | **22 s** |
+| Download | 2.0 GB | 2.5 GB |
 
-So the search is better than the small model that reads its results. In 7 of the 9 wrong answers the
-right page had been found, and the model misread it or gave up. That is why the page is always shown.
+On the first set the bigger model looked much better. On the new questions it was ahead by only two,
+which could be luck. It is still the default, because it also tends to say "not found" where the
+smaller one made something up. If speed matters more, use the smaller one:
+
+```bash
+ollama pull llama3.2:3b
+export ASKPDF_CHAT_MODEL=llama3.2:3b     # Windows PowerShell: $env:ASKPDF_CHAT_MODEL="llama3.2:3b"
+```
 
 > [!NOTE]
 > **The small print.** 30 questions is a small test, and results move by a question or two between
-> runs. The questions were written by Claude from pages it had read. After the first run, two missing
-> page labels were added to the question file, the prompt was changed to ask for citations more
-> clearly, and the citation check was added. Those changes were judged on these same questions, so
-> expect somewhat lower numbers on new ones. On the three small sample files it got all 16 questions
-> right, but those are easy. Every answer is in [`eval/results`](eval/results). The times there are
-> lower than 12 s because Ollama had cached the prompts from an earlier run. The two models came
-> from Docker Hub's builds (`ai/llama3.2:3B-Q4_K_M` and `ai/nomic-embed-text-v1.5`), because ollama.com
-> was not reachable from the test machine, so `ollama pull` itself was not tested.
+> runs. Claude wrote the questions from pages it had read. An answer counts as correct if it contains
+> the expected words, so one right answer from Qwen3 that said "set it to none" instead of
+> `AllowOverride None` counts as wrong. The first set also led to a clearer prompt, the citation check
+> and two corrected page labels. Both models got all 16 questions on the three small sample files
+> right, but those are easy. Every answer is in [`eval/results`](eval/results); the Llama times for the
+> first set are too low there, because Ollama had cached the prompts. The models came from Docker Hub's
+> builds of the same versions, because ollama.com was not reachable from the test machine, so
+> `ollama pull` itself was not tested.
 
 <details>
 <summary><b>Run it yourself</b></summary>
@@ -120,8 +132,8 @@ right page had been found, and the model misread it or gave up. That is why the 
 python scripts/get_eval_corpus.py                   # 4 MB from archive.apache.org
 export ASKPDF_INDEX_DIR=.askpdf/httpd               # keep it apart from your own files
 askpdf index eval/corpus                            # 17 minutes on 4 CPU cores, other work included
-askpdf eval eval/httpd.jsonl                        # retrieval only, a few seconds
-askpdf eval eval/httpd.jsonl --answers              # about 10 minutes on 4 CPU cores
+askpdf eval eval/httpd-holdout.jsonl                # retrieval only, a few seconds
+askpdf eval eval/httpd-holdout.jsonl --answers      # about 15 minutes on 4 CPU cores
 ```
 
 To test your own files, write a question file in the same format. The format is explained at the

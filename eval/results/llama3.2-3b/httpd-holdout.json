@@ -1,0 +1,653 @@
+{
+  "retrieval_ranks": {
+    "vector": [
+      1,
+      2,
+      1,
+      1,
+      1,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      7,
+      null,
+      1,
+      1,
+      2,
+      1,
+      1,
+      2,
+      1,
+      7,
+      1,
+      1,
+      1,
+      1,
+      5
+    ],
+    "keyword": [
+      1,
+      1,
+      5,
+      1,
+      2,
+      1,
+      1,
+      3,
+      4,
+      1,
+      3,
+      2,
+      1,
+      2,
+      1,
+      5,
+      1,
+      null,
+      2,
+      3,
+      3,
+      1,
+      1,
+      2,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hybrid": [
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      3,
+      6,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "answers": [
+    {
+      "question": "For how many seconds does a digest authentication nonce stay valid?",
+      "answerable": true,
+      "answer": "The server nonce is valid for 300 seconds. [2]",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          1105
+        ]
+      ],
+      "seconds": 52.2,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "What Brotli compression quality is used if I do not set one?",
+      "answerable": true,
+      "answer": "If you do not set a Brotli compression quality, the default value is 5 [3].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          559
+        ]
+      ],
+      "seconds": 16.0,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "What is the longest time a document may stay in the cache by default?",
+      "answerable": true,
+      "answer": "The longest time a document may stay in the cache by default is 86400 seconds, which is equivalent to one day [2, 5].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          567
+        ],
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          574
+        ]
+      ],
+      "seconds": 18.4,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "Why does mod_cgid use a separate daemon to start CGI scripts?",
+      "answerable": true,
+      "answer": "MOD CGID uses a separate daemon to start CGI scripts because forking a process from a multi-threaded server is a very expensive operation, and to avoid this expense, MOD CGID creates an external daemon that is responsible for forking child processes to run CGI scripts. [1]",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          590
+        ]
+      ],
+      "seconds": 21.6,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "Which ports can clients reach through the proxy with CONNECT by default?",
+      "answerable": true,
+      "answer": "By default, only the default https port (443) and the default snews port (563) are enabled. [1]",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          828
+        ]
+      ],
+      "seconds": 15.2,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "Which kind of FastCGI backend does the proxy assume by default?",
+      "answerable": true,
+      "answer": "The proxy assumes a FPM (FastCGI Process Manager) backend by default [2].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          834
+        ]
+      ],
+      "seconds": 14.8,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "Which factor is used to work out an expiry date from the Last-Modified date?",
+      "answerable": true,
+      "answer": "The factor used to compute an expiry date based on the LastModified date is 0.1 [1].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          573
+        ]
+      ],
+      "seconds": 14.8,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "How much of its lifetime is left when a managed certificate gets renewed?",
+      "answerable": true,
+      "answer": "A managed certificate will be renewed 33% of its complete lifetime before it expires [1].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          757
+        ]
+      ],
+      "seconds": 15.9,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "How many internal redirects are allowed before the server gives up on a request?",
+      "answerable": true,
+      "answer": "The server allows 10 internal redirects before giving up on a request [1].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          415
+        ]
+      ],
+      "seconds": 16.2,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "How many entries does the HTTP/2 server push diary hold by default?",
+      "answerable": true,
+      "answer": "The HTTP/2 server push diary holds 256 entries by default [2].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          659
+        ]
+      ],
+      "seconds": 18.6,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "What is the user tracking cookie called by default?",
+      "answerable": true,
+      "answer": "The default name of the tracking cookie is \"Apache\" [1].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          975
+        ]
+      ],
+      "seconds": 16.3,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "How many typing mistakes in a file name can the spelling module correct?",
+      "answerable": true,
+      "answer": "The spelling module can correct up to one misspelling (character insertion / omission / transposition or wrong character) [2].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          919
+        ]
+      ],
+      "seconds": 16.6,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "Which request header is checked to stop other sites from embedding my images?",
+      "answerable": true,
+      "answer": "The HTTP REFERER variable is checked to stop other sites from embedding your images [1].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          165
+        ]
+      ],
+      "seconds": 14.1,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "Which program turns the IP addresses in a finished log file into host names?",
+      "answerable": true,
+      "answer": "The logresolve program turns the IP addresses in a finished log file into host names [1].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          344
+        ]
+      ],
+      "seconds": 18.5,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "How can I check my configuration files for mistakes without starting the server?",
+      "answerable": true,
+      "answer": "You can check your configuration files for syntax errors without starting the server by using apachectl configtest or the -t command line option [1].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          42
+        ]
+      ],
+      "seconds": 12.1,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "Which httpd option lists the loaded static and shared modules?",
+      "answerable": true,
+      "answer": "M is the command that lists the loaded Static and Shared Modules [3].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          312
+        ]
+      ],
+      "seconds": 15.9,
+      "retrieved": true,
+      "correct": false,
+      "right_page_cited": true
+    },
+    {
+      "question": "What must AllowOverride be set to so that ErrorDocument works in a .htaccess file?",
+      "answerable": true,
+      "answer": "I could not find that in your files.",
+      "found": false,
+      "cited": [],
+      "seconds": 10.7,
+      "retrieved": false,
+      "correct": false,
+      "right_page_cited": false
+    },
+    {
+      "question": "How do I switch off .htaccess files completely?",
+      "answerable": true,
+      "answer": "To switch off .htaccess files completely, set the ALLOWOVERRIDE directive to none: AllowOverride None [1]",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          257
+        ]
+      ],
+      "seconds": 15.2,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "How must an IPv6 address be written in a Listen directive?",
+      "answerable": true,
+      "answer": "IPv6 addresses must be enclosed in square brackets, as in the following example: Listen [2001:db8::a00:20ff:fea7:ccea]:80 [1]",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          91
+        ]
+      ],
+      "seconds": 19.8,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "Which virtual host answers when none of the names match the request?",
+      "answerable": true,
+      "answer": "The first listed virtual host that matches the request will be used if no matching ServerName or ServerAlias is found in the set of virtual hosts containing the most specific matching IP address and port combination [2].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          130
+        ]
+      ],
+      "seconds": 14.8,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "What does a hyphen mean in an access log entry?",
+      "answerable": true,
+      "answer": "A hyphen (-) in an access log entry means that the user will be prompted for a password, but the fields will be filled in afterwards [2].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          331
+        ]
+      ],
+      "seconds": 16.5,
+      "retrieved": true,
+      "correct": false,
+      "right_page_cited": false
+    },
+    {
+      "question": "How long does an ident lookup wait before it times out?",
+      "answerable": true,
+      "answer": "The ident lookup waits for 30 seconds before it times out [2].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          664
+        ]
+      ],
+      "seconds": 13.8,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "How often does the server retry a failed LDAP request?",
+      "answerable": true,
+      "answer": "The server will retry a failed LDAP request up to the number of times specified by the LDAPRetries directive [1].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          703
+        ]
+      ],
+      "seconds": 14.3,
+      "retrieved": true,
+      "correct": false,
+      "right_page_cited": true
+    },
+    {
+      "question": "What do I have to do after changing a file that is held open by CacheFile?",
+      "answerable": true,
+      "answer": "You should update files by unlinking the old copy and putting a new copy in place. Most tools such as rdist and mv do this. [2]",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          633
+        ]
+      ],
+      "seconds": 15.8,
+      "retrieved": true,
+      "correct": false,
+      "right_page_cited": true
+    },
+    {
+      "question": "How many byte ranges may a request ask for before the whole file is sent instead?",
+      "answerable": true,
+      "answer": "A request may ask for up to 20 byte ranges before the whole file is sent instead [1].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          422
+        ]
+      ],
+      "seconds": 14.7,
+      "retrieved": true,
+      "correct": false,
+      "right_page_cited": true
+    },
+    {
+      "question": "What is the size limit for an XML request body by default?",
+      "answerable": true,
+      "answer": "The size limit for an XML request body by default is 1,000,000 bytes [2].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          415
+        ]
+      ],
+      "seconds": 15.5,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": false
+    },
+    {
+      "question": "Why do I need root privileges to start the server on port 80?",
+      "answerable": true,
+      "answer": "If the LISTEN specified in the configuration file is default of 80 (or any other port below 1024), then it is necessary to have root privileges in order to start apache, so that it can bind to this privileged port. [1]",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          37
+        ]
+      ],
+      "seconds": 17.3,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "What is written to the access log with %b when no content was returned?",
+      "answerable": true,
+      "answer": "When no content was returned to the client, the value of %b will be \"-\". [1]",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          69
+        ]
+      ],
+      "seconds": 15.2,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "How large may the free memory kept by each allocator get, in KBytes, by default?",
+      "answerable": true,
+      "answer": "The free memory kept by each allocator may be up to 2048 KBytes by default [1].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          991
+        ]
+      ],
+      "seconds": 10.9,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "How long is the queue of pending connections by default?",
+      "answerable": true,
+      "answer": "The maximum length of the queue of pending connections is 511 by default [1].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          990
+        ]
+      ],
+      "seconds": 13.7,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "When was version 2.6 of the server released?",
+      "answerable": false,
+      "answer": "I could not find that in your files.",
+      "found": false,
+      "cited": [],
+      "seconds": 14.8,
+      "correct": true
+    },
+    {
+      "question": "What is the default administrator password of the server?",
+      "answerable": false,
+      "answer": "I could not find that in your files.",
+      "found": false,
+      "cited": [],
+      "seconds": 10.2,
+      "correct": true
+    },
+    {
+      "question": "How many developers work on the Apache HTTP Server?",
+      "answerable": false,
+      "answer": "I could not find that in your files.",
+      "found": false,
+      "cited": [],
+      "seconds": 14.0,
+      "correct": true
+    },
+    {
+      "question": "How do I configure health checks in HAProxy?",
+      "answerable": false,
+      "answer": "I could not find that in your files.",
+      "found": false,
+      "cited": [],
+      "seconds": 12.6,
+      "correct": true
+    },
+    {
+      "question": "What does a commercial license for the server cost?",
+      "answerable": false,
+      "answer": "I could not find that in your files.",
+      "found": false,
+      "cited": [],
+      "seconds": 12.7,
+      "correct": true
+    },
+    {
+      "question": "How do I set worker_connections?",
+      "answerable": false,
+      "answer": "I could not find that in your files.",
+      "found": false,
+      "cited": [],
+      "seconds": 10.2,
+      "correct": true
+    },
+    {
+      "question": "Which Windows 11 build is required to run the server?",
+      "answerable": false,
+      "answer": "I could not find that in your files.",
+      "found": false,
+      "cited": [],
+      "seconds": 11.7,
+      "correct": true
+    },
+    {
+      "question": "How do I deploy the server with Docker Compose?",
+      "answerable": false,
+      "answer": "I could not find that in your files.",
+      "found": false,
+      "cited": [],
+      "seconds": 10.0,
+      "correct": true
+    }
+  ]
+}
