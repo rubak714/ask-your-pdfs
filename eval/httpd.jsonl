@@ -19,14 +19,14 @@
 {"question": "After how many seconds does an SSL session expire in the session cache?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [954, 1124], "expect": ["300"]}
 {"question": "What is the maximum size of a file the disk cache will store by default?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [578, 1108], "expect": [["1000000", "1 MB"]]}
 {"question": "Which headers does the reverse proxy add to tell the backend about the original client and host?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [793, 797], "expect": ["X-Forwarded-For", "X-Forwarded-Host"]}
-{"question": "Which rewrite flag keeps the original query string when the new URL also has one?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [190, 883, 884], "expect": ["QSA"]}
+{"question": "Which rewrite flag keeps the original query string when the new URL also has one?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [190, 191, 883, 884], "expect": ["QSA"]}
 {"question": "Which rewrite flag makes the server answer 403?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [187, 241, 884], "expect": ["F"]}
 {"question": "What status code does a rewrite redirect use if I do not specify one?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [191, 884], "expect": ["302"]}
 {"question": "Why should I avoid .htaccess files when I can edit the main server config?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [255, 256], "expect": [["performance", "slow"]]}
 {"question": "How many server processes does the prefork MPM create at startup?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [996], "expect": ["5"]}
 {"question": "How long does the server wait for network I/O before failing a request?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [437, 1124], "expect": ["60"]}
 {"question": "Which ab option sets how many requests run at the same time?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [313], "expect": ["-c"]}
-{"question": "In which unit does the %D log format record the time taken to serve a request?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [647, 707], "expect": ["microseconds"]}
+{"question": "In which unit does the %D log format record the time taken to serve a request?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [647, 707, 708], "expect": ["microseconds"]}
 {"question": "What is the smallest user ID suEXEC allows by default?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [121, 329], "expect": ["100"]}
 {"question": "How do I configure server blocks in nginx?", "answerable": false}
 {"question": "What is the monthly price of Apache HTTP Server support?", "answerable": false}

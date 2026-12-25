@@ -77,11 +77,15 @@ def _sha256(path: Path) -> str:
         return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
+def useful_words(text: str) -> list[str]:
+    """Lower-case words without filler. If there is only filler, all of it."""
+    words = re.findall(r"\w+", text.lower())
+    return [w for w in words if w not in _STOPWORDS] or words
+
+
 def keyword_query(question: str) -> str:
     """Build an FTS5 query. Quoting each word keeps FTS operators in a question harmless."""
-    words = re.findall(r"\w+", question.lower())
-    useful = [w for w in words if w not in _STOPWORDS] or words
-    return " OR ".join(f'"{w}"' for w in dict.fromkeys(useful))
+    return " OR ".join(f'"{w}"' for w in dict.fromkeys(useful_words(question)))
 
 
 def merge_rankings(rankings: list[list[str]]) -> list[str]:

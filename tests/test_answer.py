@@ -22,6 +22,18 @@ def test_invented_citations_are_removed():
     assert [c.page for c in answer.cited] == [2]
 
 
+def test_a_citation_moves_to_the_excerpt_that_holds_the_fact():
+    chunks = [
+        Chunk("a", "/a.pdf", "a.pdf", 4, "E24: water does not drain. Clean the filter."),
+        Chunk("b", "/b.pdf", "b.pdf", 1, "The lift will be out of service in April."),
+    ]
+    answer = parse_reply("Error E24 means the water does not drain. [2]", chunks)
+    assert [c.page for c in answer.cited] == [4]
+    assert answer.text.endswith("[1]")
+    right = parse_reply("The lift is out of service in April. [2]", chunks)
+    assert [c.page for c in right.cited] == [1]
+
+
 def test_not_found_has_no_sources():
     answer = parse_reply("NOT_FOUND", CHUNKS)
     assert not answer.found and answer.cited == []

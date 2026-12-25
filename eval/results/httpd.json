@@ -1,0 +1,639 @@
+{
+  "retrieval_ranks": {
+    "vector": [
+      3,
+      2,
+      1,
+      2,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      4,
+      1,
+      9,
+      1,
+      null,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      null,
+      1,
+      1
+    ],
+    "keyword": [
+      3,
+      4,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      4,
+      5,
+      2,
+      1,
+      3,
+      9,
+      8,
+      1,
+      3,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      3
+    ],
+    "hybrid": [
+      3,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      7,
+      1,
+      6,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      5,
+      1,
+      2
+    ]
+  },
+  "answers": [
+    {
+      "question": "How long does the server hold an idle persistent connection open before closing it?",
+      "answerable": true,
+      "answer": "The server will wait for a specified amount of time, as set by the KeepAliveTimeout directive, before closing an idle persistent connection. [3]",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          413
+        ]
+      ],
+      "seconds": 4.7,
+      "retrieved": true,
+      "correct": false,
+      "right_page_cited": true
+    },
+    {
+      "question": "What is the default limit on the size of a request body?",
+      "answerable": true,
+      "answer": "The default limit on the size of a request body is 0 bytes, which disables any checking [1].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          417
+        ]
+      ],
+      "seconds": 3.8,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": false
+    },
+    {
+      "question": "How many header fields may a client send by default?",
+      "answerable": true,
+      "answer": "The default number of header fields allowed is 100 [4].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          416
+        ]
+      ],
+      "seconds": 2.5,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "What is the longest request line accepted by default?",
+      "answerable": true,
+      "answer": "The longest request line accepted by default is 8190 bytes [1].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          417
+        ]
+      ],
+      "seconds": 2.7,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "How much temporary disk space do I need to compile and install the server on Unix?",
+      "answerable": true,
+      "answer": "I could not find that in your files.",
+      "found": false,
+      "cited": [],
+      "seconds": 0.8,
+      "retrieved": true,
+      "correct": false,
+      "right_page_cited": false
+    },
+    {
+      "question": "What status code does a client get for a TRACE request when tracing is switched off?",
+      "answerable": true,
+      "answer": "When tracing is switched off, the core server and MOD PROXY return a 405 (Method not allowed) error to the client [1].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          438
+        ]
+      ],
+      "seconds": 4.6,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "Which ServerTokens setting makes the server reveal only the name Apache, with no version?",
+      "answerable": true,
+      "answer": "The ServerTokens setting that makes the server reveal only the name Apache, with no version, is ServerTokens Minor [4].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          435
+        ]
+      ],
+      "seconds": 3.9,
+      "retrieved": true,
+      "correct": false,
+      "right_page_cited": true
+    },
+    {
+      "question": "Which signal restarts the server but lets current requests finish first?",
+      "answerable": true,
+      "answer": "The HUP or restart signal causes the server to kill off its children, but the parent doesn't exit. It re-reads its configuration files, and re-opens any log files. Then it spawns a new set of children and continues serving hits. [3]",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          40
+        ]
+      ],
+      "seconds": 8.0,
+      "retrieved": true,
+      "correct": false,
+      "right_page_cited": true
+    },
+    {
+      "question": "Which hash does htpasswd use for passwords if I do not choose one?",
+      "answerable": true,
+      "answer": "If you do not choose a hash, htpasswd uses the system's crypt() routine [1].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          340
+        ]
+      ],
+      "seconds": 3.8,
+      "retrieved": true,
+      "correct": false,
+      "right_page_cited": true
+    },
+    {
+      "question": "What range of bcrypt cost values does htpasswd accept?",
+      "answerable": true,
+      "answer": "The htpasswd command accepts bcrypt cost values between 4 and 31 [2].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          341
+        ]
+      ],
+      "seconds": 3.4,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "How do I start a new log file each time the log reaches 5 megabytes?",
+      "answerable": true,
+      "answer": "To start a new log file each time the log reaches 5 megabytes, you can use the CustomLog directive with the \"|bin/rotatelogs\" option, like this: CustomLog \"|bin/rotatelogs /var/log/logfile 5M\" common [1].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          347
+        ]
+      ],
+      "seconds": 8.9,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "What exit status does htcacheclean give when everything worked?",
+      "answerable": true,
+      "answer": "htcacheclean returns a zero status (\"true\") if all operations were successful, [1].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          335
+        ]
+      ],
+      "seconds": 3.3,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "How long is a document cached when the response gives no expiry date?",
+      "answerable": true,
+      "answer": "The CACHEDEFAULTEXPIRE directive specifies a default time, in seconds, to cache a document if neither an expiry date nor last-modified date are provided with the document. The default value is 3600 seconds, which is equivalent to one hour. [1]",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          567
+        ]
+      ],
+      "seconds": 8.7,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "Which file does the server look for when a client asks for a directory?",
+      "answerable": true,
+      "answer": "The server looks for the file specified by the DirectoryIndex directive when a client asks for a directory. This can be a single file or multiple files, and the server will return the first one that it finds. [1]",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          614
+        ]
+      ],
+      "seconds": 7.2,
+      "retrieved": true,
+      "correct": false,
+      "right_page_cited": true
+    },
+    {
+      "question": "What are the lowest and highest compression levels for gzip output?",
+      "answerable": true,
+      "answer": "I could not find that in your files.",
+      "found": false,
+      "cited": [],
+      "seconds": 0.8,
+      "retrieved": false,
+      "correct": false,
+      "right_page_cited": false
+    },
+    {
+      "question": "How many streams can one HTTP/2 connection have active at the same time?",
+      "answerable": true,
+      "answer": "The maximum number of active streams per HTTP/2 session is 100. [1]",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          656
+        ]
+      ],
+      "seconds": 3.1,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "How verbose is the error log if I do not configure it?",
+      "answerable": true,
+      "answer": "The error log is usually written to a file (typically error log on Unix systems and error.log on Windows and OS/2) [5].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          66
+        ]
+      ],
+      "seconds": 4.6,
+      "retrieved": false,
+      "correct": false,
+      "right_page_cited": false
+    },
+    {
+      "question": "How many entries does the primary LDAP cache hold unless configured?",
+      "answerable": true,
+      "answer": "The primary LDAP cache holds 1024 entries unless configured otherwise [1].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          700
+        ]
+      ],
+      "seconds": 2.5,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "After how many seconds does an SSL session expire in the session cache?",
+      "answerable": true,
+      "answer": "The SSLSessionCacheTimeout directive sets the timeout in seconds for the information stored in the global/inter-process SSL Session Cache, the OpenSSL internal memory cache and for sessions resumed by TLS session resumption (RFC 5077). It can be set as low as 15 for testing, but should be set to higher values like 300 in real life. [1]",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          954
+        ]
+      ],
+      "seconds": 11.1,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "What is the maximum size of a file the disk cache will store by default?",
+      "answerable": true,
+      "answer": "The maximum size of a file the disk cache will store by default is 1000000 bytes [1].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          578
+        ]
+      ],
+      "seconds": 3.1,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "Which headers does the reverse proxy add to tell the backend about the original client and host?",
+      "answerable": true,
+      "answer": "The reverse proxy adds the following headers to inform the backend about the original client and host: \n- X-Forwarded-For [1]\n- X-Forwarded-Host [1]\n- X-Forwarded-Server [1]",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          793
+        ]
+      ],
+      "seconds": 6.9,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "Which rewrite flag keeps the original query string when the new URL also has one?",
+      "answerable": true,
+      "answer": "The [QSA] flag keeps the original query string when the new URL also has one [2].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          191
+        ]
+      ],
+      "seconds": 3.6,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "Which rewrite flag makes the server answer 403?",
+      "answerable": true,
+      "answer": "The [F] flag causes the server to return a 403 Forbidden status code to the client. [2]",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          187
+        ]
+      ],
+      "seconds": 3.3,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "What status code does a rewrite redirect use if I do not specify one?",
+      "answerable": true,
+      "answer": "A rewrite redirect uses a 302 status code by default if none is specified [1].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          191
+        ]
+      ],
+      "seconds": 2.9,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "Why should I avoid .htaccess files when I can edit the main server config?",
+      "answerable": true,
+      "answer": "You should avoid .htaccess files when you can edit the main server config because it can cause a performance hit, whether or not you actually use them, due to httpd looking in every directory for .htaccess files [1]. Additionally, loading the .htaccess file every time a document is requested can also cause a performance issue [1].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          256
+        ]
+      ],
+      "seconds": 11.8,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "How many server processes does the prefork MPM create at startup?",
+      "answerable": true,
+      "answer": "The prefork MPM creates 5 child server processes at startup [3].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          995
+        ]
+      ],
+      "seconds": 3.1,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": false
+    },
+    {
+      "question": "How long does the server wait for network I/O before failing a request?",
+      "answerable": true,
+      "answer": "The server will wait for 60 seconds for network I/O before failing a request [1].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          437
+        ]
+      ],
+      "seconds": 3.3,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "Which ab option sets how many requests run at the same time?",
+      "answerable": true,
+      "answer": "The option that sets how many requests run at the same time is -c concurrency [5].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          313
+        ]
+      ],
+      "seconds": 3.5,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "In which unit does the %D log format record the time taken to serve a request?",
+      "answerable": true,
+      "answer": "I could not find that in your files.",
+      "found": false,
+      "cited": [],
+      "seconds": 0.9,
+      "retrieved": true,
+      "correct": false,
+      "right_page_cited": false
+    },
+    {
+      "question": "What is the smallest user ID suEXEC allows by default?",
+      "answerable": true,
+      "answer": "The smallest user ID suEXEC allows by default is 100 [2].",
+      "found": true,
+      "cited": [
+        [
+          "httpd-docs-2.4.33.en.pdf",
+          329
+        ]
+      ],
+      "seconds": 2.5,
+      "retrieved": true,
+      "correct": true,
+      "right_page_cited": true
+    },
+    {
+      "question": "How do I configure server blocks in nginx?",
+      "answerable": false,
+      "answer": "I could not find that in your files.",
+      "found": false,
+      "cited": [],
+      "seconds": 0.7,
+      "correct": true
+    },
+    {
+      "question": "What is the monthly price of Apache HTTP Server support?",
+      "answerable": false,
+      "answer": "I could not find that in your files.",
+      "found": false,
+      "cited": [],
+      "seconds": 0.8,
+      "correct": true
+    },
+    {
+      "question": "Who won the 2018 FIFA World Cup?",
+      "answerable": false,
+      "answer": "I could not find that in your files.",
+      "found": false,
+      "cited": [],
+      "seconds": 0.8,
+      "correct": true
+    },
+    {
+      "question": "How do I set up HTTP/3 over QUIC in this server?",
+      "answerable": false,
+      "answer": "I could not find that in your files.",
+      "found": false,
+      "cited": [],
+      "seconds": 0.8,
+      "correct": true
+    },
+    {
+      "question": "What is the default heap size of Apache Tomcat?",
+      "answerable": false,
+      "answer": "I could not find that in your files.",
+      "found": false,
+      "cited": [],
+      "seconds": 0.7,
+      "correct": true
+    },
+    {
+      "question": "How do I install the server on an iPhone?",
+      "answerable": false,
+      "answer": "I could not find that in your files.",
+      "found": false,
+      "cited": [],
+      "seconds": 0.7,
+      "correct": true
+    },
+    {
+      "question": "Which Kubernetes ingress annotations does the server support?",
+      "answerable": false,
+      "answer": "I could not find that in your files.",
+      "found": false,
+      "cited": [],
+      "seconds": 0.8,
+      "correct": true
+    },
+    {
+      "question": "What is the phone number of the Apache Software Foundation?",
+      "answerable": false,
+      "answer": "I could not find that in your files.",
+      "found": false,
+      "cited": [],
+      "seconds": 4.8,
+      "correct": true
+    }
+  ]
+}
