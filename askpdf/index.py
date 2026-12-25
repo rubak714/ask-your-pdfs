@@ -1,0 +1,263 @@
+"""The index: Chroma holds the embeddings, SQLite holds keywords and the list of files.
+
+A search runs both ways and merges the two rankings. Embeddings find paraphrases,
+keywords find exact names, codes and error messages.
+"""
+
+import hashlib
+import re
+import sqlite3
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Literal
+
+import chromadb
+from chromadb.config import Settings as ChromaSettings
+
+from .chunk import split_text
+from .config import Settings
+from .extract import read_pages
+from .models import ModelError, OllamaModels
+
+Mode = Literal["hybrid", "vector", "keyword"]
+
+BATCH = 32
+TOP_K = 5  # chunks handed to the chat model for each question
+RRF_K = 60  # the usual constant for reciprocal rank fusion
+CANDIDATES = 30  # how deep each ranking goes before merging
+
+_STOPWORDS = frozenset(
+    "a an and any are as at be but by can do does did for from had has have how i if in into is it "
+    "its me my of on or our should so than that the their them then there these they this to was "
+    "we were what when where which who whom why will with would you your".split()
+)
+
+_SCHEMA = """
+CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS files (
+    path TEXT PRIMARY KEY, name TEXT NOT NULL, sha256 TEXT NOT NULL,
+    pages INTEGER NOT NULL, ocr_pages INTEGER NOT NULL, chunks INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS chunks (
+    id TEXT PRIMARY KEY, path TEXT NOT NULL, name TEXT NOT NULL,
+    page INTEGER NOT NULL, text TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS chunks_path ON chunks (path);
+CREATE VIRTUAL TABLE IF NOT EXISTS chunks_fts USING fts5(
+    id UNINDEXED, text, tokenize = 'porter unicode61'
+);
+"""
+
+
+class IndexNotReady(RuntimeError):
+    """The index is missing, empty, or built with another embedding model."""
+
+
+@dataclass(frozen=True)
+class Chunk:
+    id: str
+    path: str
+    name: str
+    page: int
+    text: str
+
+
+@dataclass
+class IndexReport:
+    added: int = 0
+    unchanged: int = 0
+    removed: int = 0
+    failed: int = 0
+
+
+def _sha256(path: Path) -> str:
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+def keyword_query(question: str) -> str:
+    """Build an FTS5 query. Quoting each word keeps FTS operators in a question harmless."""
+    words = re.findall(r"\w+", question.lower())
+    useful = [w for w in words if w not in _STOPWORDS] or words
+    return " OR ".join(f'"{w}"' for w in dict.fromkeys(useful))
+
+
+def merge_rankings(rankings: list[list[str]]) -> list[str]:
+    """Reciprocal rank fusion: score by position only, so the two scales never mix."""
+    scores: dict[str, float] = {}
+    for ranking in rankings:
+        for rank, item in enumerate(ranking, start=1):
+            scores[item] = scores.get(item, 0.0) + 1 / (RRF_K + rank)
+    return sorted(scores, key=scores.__getitem__, reverse=True)
+
+
+class Index:
+    def __init__(self, settings: Settings, models: OllamaModels):
+        self.settings = settings
+        self.models = models
+        settings.index_dir.mkdir(parents=True, exist_ok=True)
+        self.db_path = settings.index_dir / "index.sqlite3"
+        client = chromadb.PersistentClient(
+            path=str(settings.index_dir / "chroma"),
+            settings=ChromaSettings(anonymized_telemetry=False),
+        )
+        self.vectors = client.get_or_create_collection(
+            "chunks",
+            configuration={"hnsw": {"space": "cosine"}},
+            embedding_function=None,  # Ollama makes the embeddings, not Chroma
+        )
+        with self._db() as db:
+            db.executescript(_SCHEMA)
+
+    @contextmanager
+    def _db(self) -> Iterator[sqlite3.Connection]:
+        # One connection per use, because the web server calls from several threads.
+        db = sqlite3.connect(self.db_path)
+        db.row_factory = sqlite3.Row
+        try:
+            with db:
+                yield db
+        finally:
+            db.close()
+
+    # Building
+
+    def _check_model(self, claim: bool) -> None:
+        with self._db() as db:
+            row = db.execute("SELECT value FROM meta WHERE key = 'embed_model'").fetchone()
+            if row is None and claim:
+                db.execute(
+                    "INSERT INTO meta VALUES ('embed_model', ?)", (self.settings.embed_model,)
+                )
+        if row is not None and row["value"] != self.settings.embed_model:
+            raise IndexNotReady(
+                f"This index was built with '{row['value']}', not '{self.settings.embed_model}'. "
+                f"Delete {self.settings.index_dir} and index again."
+            )
+
+    def files(self) -> list[sqlite3.Row]:
+        with self._db() as db:
+            return db.execute("SELECT * FROM files ORDER BY path").fetchall()
+
+    def remove_file(self, path: str) -> None:
+        self.vectors.delete(where={"path": path})
+        with self._db() as db:
+            db.execute(
+                "DELETE FROM chunks_fts WHERE id IN (SELECT id FROM chunks WHERE path = ?)", (path,)
+            )
+            db.execute("DELETE FROM chunks WHERE path = ?", (path,))
+            db.execute("DELETE FROM files WHERE path = ?", (path,))
+
+    def add_file(self, path: Path, digest: str) -> tuple[int, int, int]:
+        key = str(path)
+        self.remove_file(key)
+        chunks: list[Chunk] = []
+        pages = ocr_pages = 0
+        prefix = hashlib.sha256(key.encode()).hexdigest()[:12]
+        for page in read_pages(path):
+            pages += 1
+            ocr_pages += page.ocr
+            for n, text in enumerate(split_text(page.text)):
+                chunks.append(
+                    Chunk(f"{prefix}-{page.number}-{n}", key, path.name, page.number, text)
+                )
+        if not chunks:
+            raise ValueError("no text found")
+        for start in range(0, len(chunks), BATCH):
+            batch = chunks[start : start + BATCH]
+            self.vectors.add(
+                ids=[c.id for c in batch],
+                embeddings=self.models.embed_documents([c.text for c in batch]),
+                metadatas=[{"path": c.path} for c in batch],
+            )
+        # The file row is written last, so an interrupted run indexes the file again next time.
+        with self._db() as db:
+            db.executemany(
+                "INSERT INTO chunks VALUES (?, ?, ?, ?, ?)",
+                [(c.id, c.path, c.name, c.page, c.text) for c in chunks],
+            )
+            db.executemany("INSERT INTO chunks_fts VALUES (?, ?)", [(c.id, c.text) for c in chunks])
+            db.execute(
+                "INSERT INTO files VALUES (?, ?, ?, ?, ?, ?)",
+                (key, path.name, digest, pages, ocr_pages, len(chunks)),
+            )
+        return pages, ocr_pages, len(chunks)
+
+    def sync(self, target: Path, log: Callable[[str], None] = lambda _: None) -> IndexReport:
+        """Index a PDF or a folder. Unchanged files are skipped, deleted ones are removed."""
+        target = target.resolve()
+        if not target.exists():
+            raise FileNotFoundError(f"No such file or folder: {target}")
+        self._check_model(claim=True)
+        folder = target.is_dir()
+        found = (
+            sorted(p for p in target.rglob("*") if p.is_file() and p.suffix.lower() == ".pdf")
+            if folder
+            else [target]
+        )
+        known = {row["path"]: row["sha256"] for row in self.files()}
+        report = IndexReport()
+        for path in found:
+            digest = _sha256(path)
+            if known.get(str(path)) == digest:
+                report.unchanged += 1
+                continue
+            try:
+                pages, ocr_pages, count = self.add_file(path, digest)
+            except Exception as error:
+                if isinstance(error, ModelError):
+                    raise
+                # One broken PDF should not stop the rest of the folder.
+                report.failed += 1
+                log(f"skipped  {path.name}: {error}")
+                continue
+            report.added += 1
+            scanned = f", {ocr_pages} read with OCR" if ocr_pages else ""
+            log(f"indexed  {path.name}: {pages} pages{scanned}, {count} chunks")
+        if folder:
+            present = {str(p) for p in found}
+            for path in known:
+                if Path(path).is_relative_to(target) and path not in present:
+                    self.remove_file(path)
+                    report.removed += 1
+                    log(f"removed  {Path(path).name}")
+        return report
+
+    # Searching
+
+    def _vector_ids(self, question: str) -> list[str]:
+        result = self.vectors.query(
+            query_embeddings=[self.models.embed_query(question)],
+            n_results=min(CANDIDATES, self.vectors.count()),
+            include=[],
+        )
+        return result["ids"][0]
+
+    def _keyword_ids(self, question: str) -> list[str]:
+        query = keyword_query(question)
+        if not query:
+            return []
+        with self._db() as db:
+            rows = db.execute(
+                "SELECT id FROM chunks_fts WHERE chunks_fts MATCH ? ORDER BY rank LIMIT ?",
+                (query, CANDIDATES),
+            ).fetchall()
+        return [row["id"] for row in rows]
+
+    def search(self, question: str, k: int = TOP_K, mode: Mode = "hybrid") -> list[Chunk]:
+        self._check_model(claim=False)
+        if self.vectors.count() == 0:
+            raise IndexNotReady("Nothing is indexed yet. Run: askpdf index path/to/your/pdfs")
+        rankings = []
+        if mode in ("hybrid", "vector"):
+            rankings.append(self._vector_ids(question))
+        if mode in ("hybrid", "keyword"):
+            rankings.append(self._keyword_ids(question))
+        ids = merge_rankings(rankings)[:k]
+        with self._db() as db:
+            marks = ",".join("?" * len(ids))
+            rows = db.execute(f"SELECT * FROM chunks WHERE id IN ({marks})", ids).fetchall()
+        by_id = {row["id"]: Chunk(**dict(row)) for row in rows}
+        return [by_id[i] for i in ids if i in by_id]

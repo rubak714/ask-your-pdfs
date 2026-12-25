@@ -1,0 +1,84 @@
+import json
+
+import pytest
+from fastapi.testclient import TestClient
+
+from askpdf.answer import ask, parse_reply
+from askpdf.evaluate import RetrievalScore, contains_expected, load_questions, score_retrieval
+from askpdf.index import Chunk
+from askpdf.web import create_app
+
+CHUNKS = [Chunk(str(n), "/a.pdf", "a.pdf", n, f"text {n}") for n in (1, 2, 3)]
+
+
+def test_citations_map_to_pages_in_order_of_mention():
+    answer = parse_reply("First [3]. Second [1, 3].", CHUNKS)
+    assert [c.page for c in answer.cited] == [3, 1]
+
+
+def test_invented_citations_are_removed():
+    answer = parse_reply("A fact [9]. Another [2, 7].", CHUNKS)
+    assert "9" not in answer.text and "7" not in answer.text
+    assert [c.page for c in answer.cited] == [2]
+
+
+def test_not_found_has_no_sources():
+    answer = parse_reply("NOT_FOUND", CHUNKS)
+    assert not answer.found and answer.cited == []
+
+
+def test_ask_sends_numbered_excerpts_with_their_pages(index, models, folder):
+    index.sync(folder)
+    answer = ask(index, models, "What does E24 mean?")
+    assert "[1] (dishwasher-manual.pdf, page 4)" in models.prompts[0]
+    assert answer.cited[0].page == 4
+
+
+def test_expected_answers():
+    assert contains_expected("It is 1,000,000 bytes", ("1000000",))
+    assert contains_expected("Ten years", (["10 years", "ten years"],))
+    assert not contains_expected("Five", ("ten",))
+
+
+def test_retrieval_score():
+    score = RetrievalScore([1, 4, None, 2])
+    assert score.hit_at(1) == 0.25
+    assert score.hit_at(5) == 0.75
+    assert score.mrr == pytest.approx((1 + 0.25 + 0.5) / 4)
+
+
+def test_scoring_reads_a_question_file(index, folder, tmp_path):
+    index.sync(folder)
+    rows = [
+        {"question": "error E24 drain", "file": "dishwasher-manual.pdf", "pages": [4]},
+        {"question": "Unknown?", "answerable": False},
+    ]
+    path = tmp_path / "q.jsonl"
+    path.write_text("\n".join(map(json.dumps, rows)))
+    assert score_retrieval(index, load_questions(path), "hybrid").ranks == [1]
+    path.write_text('{"question": "no page given"}')
+    with pytest.raises(ValueError, match="line 1"):
+        load_questions(path)
+
+
+@pytest.fixture
+def client(index, models, folder):
+    index.sync(folder)
+    return TestClient(create_app(index, models), base_url="http://127.0.0.1")
+
+
+def test_web_answer_and_page_image(client):
+    assert "Ask your PDFs" in client.get("/").text
+    body = client.post("/api/ask", json={"question": "What does E24 mean?"}).json()
+    source = body["sources"][0]
+    assert source["cited"] and source["page"] == 4
+    assert "path" not in source
+    image = client.get(f"/api/files/{source['file']}/pages/{source['page']}")
+    assert image.content.startswith(b"\x89PNG")
+
+
+def test_web_rejects_bad_input(client):
+    assert client.post("/api/ask", json={"question": ""}).status_code == 422
+    assert client.get("/api/files/0/pages/999").status_code == 404
+    assert client.get("/api/files/99/pages/1").status_code == 404
+    assert client.get("/api/files", headers={"host": "evil.example"}).status_code == 400

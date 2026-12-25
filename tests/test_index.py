@@ -1,0 +1,67 @@
+import pytest
+
+from askpdf.config import Settings
+from askpdf.index import Index, IndexNotReady
+from askpdf.models import ModelError
+
+
+def test_every_mode_finds_the_right_page(index, folder):
+    index.sync(folder)
+    for mode in ("hybrid", "vector", "keyword"):
+        top = index.search("error code E24 water does not drain", mode=mode)[0]
+        assert (top.name, top.page) == ("dishwasher-manual.pdf", 4)
+
+
+def test_unchanged_files_are_not_embedded_again(index, models, folder):
+    assert index.sync(folder).added == 2
+    before = models.embedded
+    report = index.sync(folder)
+    assert (report.added, report.unchanged) == (0, 2)
+    assert models.embedded == before
+
+
+def test_changed_and_deleted_files_leave_nothing_behind(index, folder):
+    index.sync(folder)
+    manual, handbook = folder / "dishwasher-manual.pdf", folder / "employee-handbook.pdf"
+    manual.write_bytes(handbook.read_bytes())
+    handbook.unlink()
+    report = index.sync(folder)
+    assert (report.added, report.removed) == (1, 1)
+    assert index.vectors.count() == index.files()[0]["chunks"] == 6
+    assert "E24" not in " ".join(c.text for c in index.search("E24 drain", k=20))
+
+
+def test_one_broken_file_does_not_stop_the_rest(index, folder):
+    (folder / "broken.pdf").write_bytes(b"not a pdf")
+    lines = []
+    report = index.sync(folder, log=lines.append)
+    assert (report.added, report.failed) == (2, 1)
+    assert any("broken.pdf" in line for line in lines)
+
+
+def test_ollama_failure_stops_the_run_and_can_be_resumed(index, models, folder, monkeypatch):
+    def fail(texts):
+        raise ModelError("down")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(models, "embed_documents", fail)
+        with pytest.raises(ModelError):
+            index.sync(folder)
+    assert index.sync(folder).added == 2
+
+
+def test_searching_an_empty_index_explains_what_to_do(index):
+    with pytest.raises(IndexNotReady, match="askpdf index"):
+        index.search("anything")
+
+
+def test_changing_the_embedding_model_is_refused(index, models, folder, settings):
+    index.sync(folder)
+    other = Index(Settings(index_dir=settings.index_dir, embed_model="other"), models)
+    with pytest.raises(IndexNotReady, match="built with 'fake'"):
+        other.search("leave")
+
+
+def test_punctuation_only_question_does_not_crash(index, folder):
+    index.sync(folder)
+    assert index.search("???")

@@ -1,0 +1,56 @@
+"""The two things we ask Ollama for: embeddings and chat."""
+
+import ollama
+
+from .config import Settings
+
+NUM_CTX = 4096  # room for five chunks, the instructions and the answer
+
+
+class ModelError(RuntimeError):
+    """Ollama is not reachable, or a model has not been pulled."""
+
+
+class OllamaModels:
+    def __init__(self, settings: Settings):
+        self.settings = settings
+        self.client = ollama.Client()  # honours OLLAMA_HOST
+        # nomic-embed-text is trained with a task prefix and retrieves worse without it.
+        nomic = "nomic-embed" in settings.embed_model
+        self.document_prefix = "search_document: " if nomic else ""
+        self.query_prefix = "search_query: " if nomic else ""
+
+    def _explain(self, error: Exception, model: str) -> ModelError:
+        if isinstance(error, ollama.ResponseError) and error.status_code == 404:
+            return ModelError(f"Model '{model}' is missing. Run: ollama pull {model}")
+        if isinstance(error, ConnectionError):
+            return ModelError("Cannot reach Ollama. Start the app, or run: ollama serve")
+        return ModelError(f"Ollama failed: {error}")
+
+    def _embed(self, texts: list[str]) -> list[list[float]]:
+        model = self.settings.embed_model
+        try:
+            return [list(v) for v in self.client.embed(model=model, input=texts).embeddings]
+        except (ollama.ResponseError, ConnectionError) as error:
+            raise self._explain(error, model) from error
+
+    def embed_documents(self, texts: list[str]) -> list[list[float]]:
+        return self._embed([self.document_prefix + t for t in texts])
+
+    def embed_query(self, text: str) -> list[float]:
+        return self._embed([self.query_prefix + text])[0]
+
+    def chat(self, system: str, user: str) -> str:
+        model = self.settings.chat_model
+        try:
+            reply = self.client.chat(
+                model=model,
+                messages=[
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": user},
+                ],
+                options={"temperature": 0, "seed": 1, "num_ctx": NUM_CTX},
+            )
+        except (ollama.ResponseError, ConnectionError) as error:
+            raise self._explain(error, model) from error
+        return reply.message.content or ""

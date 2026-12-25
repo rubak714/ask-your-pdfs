@@ -1,0 +1,64 @@
+"""Turn a PDF into one piece of text per page, using OCR for pages without a text layer."""
+
+from collections.abc import Iterator
+from dataclasses import dataclass
+from functools import cache
+from pathlib import Path
+
+from pypdf import PdfReader
+
+# A page with fewer visible characters than this is treated as a scan.
+MIN_TEXT_CHARS = 20
+OCR_SCALE = 200 / 72  # render at 200 dpi
+
+# Many PDFs store "file" as "\ufb01le". Left alone, a keyword search for "file" misses it.
+_LIGATURES = str.maketrans(
+    {"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi", "\ufb04": "ffl", "\x00": ""}
+)
+
+
+@dataclass(frozen=True)
+class Page:
+    number: int  # 1-based position in the file, as PDF viewers count
+    text: str
+    ocr: bool = False
+
+
+@cache
+def _ocr_engine():
+    # Imported here because loading the OCR models takes a second or two,
+    # and most PDFs never need them. The models ship inside the package.
+    from rapidocr import RapidOCR
+
+    return RapidOCR(params={"Global.log_level": "error"})
+
+
+def render_page(path: Path, number: int, scale: float):
+    """Return a page as a PIL image."""
+    import pypdfium2 as pdfium
+
+    pdf = pdfium.PdfDocument(path)
+    try:
+        return pdf[number - 1].render(scale=scale).to_pil().convert("RGB")
+    finally:
+        pdf.close()
+
+
+def ocr_page(path: Path, number: int) -> str:
+    import numpy as np
+
+    rgb = np.asarray(render_page(path, number, OCR_SCALE))
+    result = _ocr_engine()(rgb[:, :, ::-1])  # the engine expects BGR
+    return "\n".join(result.txts or ())
+
+
+def read_pages(path: Path) -> Iterator[Page]:
+    reader = PdfReader(path)
+    if reader.is_encrypted and not reader.decrypt(""):
+        raise ValueError("the file is password protected")
+    for number, page in enumerate(reader.pages, start=1):
+        text = (page.extract_text() or "").translate(_LIGATURES).strip()
+        if len("".join(text.split())) >= MIN_TEXT_CHARS:
+            yield Page(number, text)
+        elif scanned := ocr_page(path, number).strip():
+            yield Page(number, scanned, ocr=True)

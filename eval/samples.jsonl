@@ -1,0 +1,16 @@
+{"question": "How many days of paid leave do full-time staff get?", "file": "employee-handbook.pdf", "pages": [2], "expect": ["29"]}
+{"question": "Until when can I use leave days left over from last year?", "file": "employee-handbook.pdf", "pages": [2], "expect": ["31 March"]}
+{"question": "From which day of illness do I need a doctor's certificate?", "file": "employee-handbook.pdf", "pages": [3], "expect": ["fourth"]}
+{"question": "How much does the company pay towards my home desk?", "file": "employee-handbook.pdf", "pages": [4], "expect": ["350"]}
+{"question": "What is the hotel limit per night in a capital city?", "file": "employee-handbook.pdf", "pages": [5], "expect": ["170"]}
+{"question": "How long is the notice period after probation?", "file": "employee-handbook.pdf", "pages": [6], "expect": ["two months"]}
+{"question": "Which dishwasher program does not dry the dishes?", "file": "dishwasher-manual.pdf", "pages": [2], "expect": ["Quick 45"]}
+{"question": "What does error E24 mean?", "file": "dishwasher-manual.pdf", "pages": [4], "expect": ["drain"]}
+{"question": "How long is the warranty on the motor?", "file": "dishwasher-manual.pdf", "pages": [5], "expect": [["ten years", "10 years"]]}
+{"question": "When is the lift out of service?", "file": "tenant-notice-scan.pdf", "pages": [1], "expect": ["7 April", "25 April"]}
+{"question": "Who gets my key if I am not home for the boiler inspection?", "file": "tenant-notice-scan.pdf", "pages": [1], "expect": [["caretaker", "Okafor"]]}
+{"question": "How much is the heating advance payment from May?", "file": "tenant-notice-scan.pdf", "pages": [1], "expect": ["97"]}
+{"question": "What is the company's revenue?", "answerable": false}
+{"question": "How loud is the dishwasher in decibels?", "answerable": false}
+{"question": "When does the garbage collection come?", "answerable": false}
+{"question": "How many bonus payments do employees receive?", "answerable": false}

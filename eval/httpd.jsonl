@@ -1,0 +1,38 @@
+{"question": "How long does the server hold an idle persistent connection open before closing it?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [358, 413, 1113], "expect": ["5"]}
+{"question": "What is the default limit on the size of a request body?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [415, 1114], "expect": [["0", "unlimited"]]}
+{"question": "How many header fields may a client send by default?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [416, 1114], "expect": ["100"]}
+{"question": "What is the longest request line accepted by default?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [417, 1114], "expect": ["8190"]}
+{"question": "How much temporary disk space do I need to compile and install the server on Unix?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [33], "expect": ["50 MB"]}
+{"question": "What status code does a client get for a TRACE request when tracing is switched off?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [438], "expect": ["405"]}
+{"question": "Which ServerTokens setting makes the server reveal only the name Apache, with no version?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [435], "expect": ["Prod"]}
+{"question": "Which signal restarts the server but lets current requests finish first?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [39, 40], "expect": ["USR1"]}
+{"question": "Which hash does htpasswd use for passwords if I do not choose one?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [17, 340], "expect": ["MD5"]}
+{"question": "What range of bcrypt cost values does htpasswd accept?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [341], "expect": ["4", "31"]}
+{"question": "How do I start a new log file each time the log reaches 5 megabytes?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [347], "expect": ["5M"]}
+{"question": "What exit status does htcacheclean give when everything worked?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [335], "expect": [["zero", "0"]]}
+{"question": "How long is a document cached when the response gives no expiry date?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [567, 1107], "expect": [["3600", "one hour", "1 hour"]]}
+{"question": "Which file does the server look for when a client asks for a directory?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [614, 1110], "expect": ["index.html"]}
+{"question": "What are the lowest and highest compression levels for gzip output?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [609], "expect": ["1", "9"]}
+{"question": "How many streams can one HTTP/2 connection have active at the same time?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [656, 1112], "expect": ["100"]}
+{"question": "How verbose is the error log if I do not configure it?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [420, 1114], "expect": ["warn"]}
+{"question": "How many entries does the primary LDAP cache hold unless configured?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [700, 1113], "expect": ["1024"]}
+{"question": "After how many seconds does an SSL session expire in the session cache?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [954, 1124], "expect": ["300"]}
+{"question": "What is the maximum size of a file the disk cache will store by default?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [578, 1108], "expect": [["1000000", "1 MB"]]}
+{"question": "Which headers does the reverse proxy add to tell the backend about the original client and host?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [793, 797], "expect": ["X-Forwarded-For", "X-Forwarded-Host"]}
+{"question": "Which rewrite flag keeps the original query string when the new URL also has one?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [190, 883, 884], "expect": ["QSA"]}
+{"question": "Which rewrite flag makes the server answer 403?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [187, 241, 884], "expect": ["F"]}
+{"question": "What status code does a rewrite redirect use if I do not specify one?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [191, 884], "expect": ["302"]}
+{"question": "Why should I avoid .htaccess files when I can edit the main server config?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [255, 256], "expect": [["performance", "slow"]]}
+{"question": "How many server processes does the prefork MPM create at startup?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [996], "expect": ["5"]}
+{"question": "How long does the server wait for network I/O before failing a request?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [437, 1124], "expect": ["60"]}
+{"question": "Which ab option sets how many requests run at the same time?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [313], "expect": ["-c"]}
+{"question": "In which unit does the %D log format record the time taken to serve a request?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [647, 707], "expect": ["microseconds"]}
+{"question": "What is the smallest user ID suEXEC allows by default?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [121, 329], "expect": ["100"]}
+{"question": "How do I configure server blocks in nginx?", "answerable": false}
+{"question": "What is the monthly price of Apache HTTP Server support?", "answerable": false}
+{"question": "Who won the 2018 FIFA World Cup?", "answerable": false}
+{"question": "How do I set up HTTP/3 over QUIC in this server?", "answerable": false}
+{"question": "What is the default heap size of Apache Tomcat?", "answerable": false}
+{"question": "How do I install the server on an iPhone?", "answerable": false}
+{"question": "Which Kubernetes ingress annotations does the server support?", "answerable": false}
+{"question": "What is the phone number of the Apache Software Foundation?", "answerable": false}
