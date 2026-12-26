@@ -183,7 +183,7 @@ askpdf index ~/Documents
 |---|---|---|
 | Automatic | citations, OCR, marked passages, copies, interrupted runs, commands, web page, links in the documents | `pytest` |
 | Style | formatting and common mistakes | `ruff check . && ruff format --check .` |
-| Exam | search and answers on 68 questions about a real manual | `askpdf eval eval/httpd-holdout.jsonl --answers` |
+| Exam | search and answers on 38 new questions about a real manual | `askpdf eval eval/httpd-holdout.jsonl --answers` |
 | Attack | hidden orders in a PDF | `python scripts/try_injections.py` |
 
 GitHub runs the first two on Linux and Windows on every push. They use a stand-in for Ollama, so they need

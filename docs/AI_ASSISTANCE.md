@@ -10,7 +10,7 @@ page separates what is mine, what is not, and what I still have to check.
 | [Coding guidelines](../CLAUDE.md) for the assistant | chose them | the second half was added by Claude | | yes, own choice |
 | Rule: say honestly who did what | set it | | | yes, own rule |
 | Form of these pages: icons, diagrams, screenshots, small steps | asked for it, after my [measurement lab](https://github.com/rubak714/measurement-monitoring-lab) | Claude built it | links are tested | not yet |
-| Two searches, OCR, web page, checked citations, marked passages | | Claude | automatic tests, 68 questions about a manual | not yet |
+| Two searches, OCR, web page, checked citations, marked passages | | Claude | automatic tests, 76 questions about a manual | not yet |
 | Python code and tests | | Claude | they run on GitHub | not yet |
 | Test questions and measurements | | Claude, on a cloud Linux computer | stored in [`eval/results`](../eval/results) | not yet |
 | [Decisions](adr), [incident reports](incident-reports/README.md) and the other texts | | Claude, first version | links are tested | not yet |

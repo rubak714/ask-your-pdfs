@@ -5,7 +5,7 @@
 | Check | Where | Result |
 |---|---|---|
 | Automatic tests | GitHub, Linux and Windows, Python 3.11 and 3.13 | [the latest runs](https://github.com/rubak714/ask-your-pdfs/actions) |
-| Exam with 68 answerable and unanswerable questions, two chat models | cloud Linux computer, 4 CPU cores, no graphics card | [results](results.md) |
+| Exam with 76 answerable and unanswerable questions, two chat models | cloud Linux computer, 4 CPU cores, no graphics card | [results](results.md) |
 | German questions, two embedding models | same computer | [results](results.md#-what-happens-with-german-questions) |
 | Hidden orders in a PDF | same computer | [results](results.md#%EF%B8%8F-what-if-a-pdf-gives-orders) |
 | Web page, light and dark, wide and narrow | Chrome on the same computer | screenshots in the [README](../README.md) |
