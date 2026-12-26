@@ -19,8 +19,15 @@ from .index import Index, IndexNotReady
 from .models import ModelError, OllamaModels
 
 
+def show_progress(name: str, done: int, total: int) -> None:
+    """A line that rewrites itself. A long manual takes minutes, and silence looks like a crash."""
+    if sys.stderr.isatty():
+        end = "\r" if done < total else "\r\033[K"
+        print(f"reading  {name}: {done / total:4.0%}", end=end, file=sys.stderr, flush=True)
+
+
 def cmd_index(args, index, models) -> int:
-    report = index.sync(Path(args.path), log=print)
+    report = index.sync(Path(args.path), log=print, progress=show_progress)
     print(
         f"\n{report.added} indexed, {report.unchanged} unchanged, "
         f"{report.copies} copies, {report.removed} removed, {report.failed} skipped"

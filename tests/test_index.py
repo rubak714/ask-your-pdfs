@@ -124,3 +124,9 @@ def test_two_files_that_swap_names_are_both_found(index, folder):
     assert index.sync(folder).copies == 0
     assert index.search("E24 water does not drain")[0].name == "employee-handbook.pdf"
     assert index.search("annual leave days")[0].name == "dishwasher-manual.pdf"
+
+
+def test_progress_reaches_the_end(index, folder):
+    seen = []
+    index.sync(folder, progress=lambda name, done, total: seen.append((name, done, total)))
+    assert seen == [("dishwasher-manual.pdf", 5, 5), ("employee-handbook.pdf", 6, 6)]

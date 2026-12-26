@@ -52,6 +52,13 @@ CREATE VIRTUAL TABLE IF NOT EXISTS chunks_fts USING fts5(
 """
 
 
+Progress = Callable[[str, int, int], None]  # file name, chunks done, chunks in total
+
+
+def no_progress(name: str, done: int, total: int) -> None:
+    pass
+
+
 class IndexNotReady(RuntimeError):
     """The index is missing, empty, or built with another embedding model."""
 
@@ -156,7 +163,9 @@ class Index:
             db.execute("DELETE FROM chunks WHERE path = ?", (path,))
             db.execute("DELETE FROM files WHERE path = ?", (path,))
 
-    def add_file(self, path: Path, digest: str) -> tuple[int, int, int]:
+    def add_file(
+        self, path: Path, digest: str, progress: Progress = no_progress
+    ) -> tuple[int, int, int]:
         key = str(path)
         chunks: list[Chunk] = []
         pages = ocr_pages = 0
@@ -176,6 +185,7 @@ class Index:
             embeddings += self.models.embed_documents(
                 [c.text for c in chunks[start : start + BATCH]]
             )
+            progress(path.name, len(embeddings), len(chunks))
         self.remove_file(key)
         for start in range(0, len(chunks), STORE_BATCH):
             batch = slice(start, start + STORE_BATCH)
@@ -197,7 +207,12 @@ class Index:
             )
         return pages, ocr_pages, len(chunks)
 
-    def sync(self, target: Path, log: Callable[[str], None] = lambda _: None) -> IndexReport:
+    def sync(
+        self,
+        target: Path,
+        log: Callable[[str], None] = lambda _: None,
+        progress: Progress = no_progress,
+    ) -> IndexReport:
         """Index a PDF or a folder. Unchanged files are skipped, deleted ones are removed."""
         target = target.resolve()
         if not target.exists():
@@ -236,7 +251,7 @@ class Index:
                 log(f"copy     {path.name}: same as {Path(indexed[digest]).name}")
                 continue
             try:
-                pages, ocr_pages, count = self.add_file(path, digest)
+                pages, ocr_pages, count = self.add_file(path, digest, progress)
             except Exception as error:
                 if isinstance(error, ModelError):
                     raise
