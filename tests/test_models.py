@@ -26,3 +26,9 @@ def test_the_nomic_model_gets_the_prefixes_it_was_trained_with():
     models = OllamaModels(Settings(embed_model="nomic-embed-text"))
     assert (models.document_prefix, models.query_prefix) == ("search_document: ", "search_query: ")
     assert OllamaModels(Settings(embed_model="bge-m3")).query_prefix == ""
+
+
+def test_embeddinggemma_gets_its_own_prefixes():
+    models = OllamaModels(Settings(embed_model="embeddinggemma"))
+    assert models.query_prefix == "task: search result | query: "
+    assert models.document_prefix == "title: none | text: "

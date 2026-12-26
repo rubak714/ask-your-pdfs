@@ -26,10 +26,13 @@ class OllamaModels:
                 raise ModelError(
                     f"'{model}' runs in the cloud. Your files would leave this computer."
                 )
-        # nomic-embed-text is trained with a task prefix and retrieves worse without it.
-        nomic = "nomic-embed" in settings.embed_model
-        self.document_prefix = "search_document: " if nomic else ""
-        self.query_prefix = "search_query: " if nomic else ""
+        # Both of these are trained with a task prefix and retrieve worse without it.
+        self.document_prefix = self.query_prefix = ""
+        if "nomic-embed" in settings.embed_model:
+            self.document_prefix, self.query_prefix = "search_document: ", "search_query: "
+        elif "embeddinggemma" in settings.embed_model:
+            self.document_prefix = "title: none | text: "
+            self.query_prefix = "task: search result | query: "
 
     def _explain(self, error: Exception, model: str) -> ModelError:
         if isinstance(error, ollama.ResponseError) and error.status_code == 404:
