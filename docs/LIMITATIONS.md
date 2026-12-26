@@ -19,6 +19,9 @@
   picture on a normal page is missed.
 - OCR was tested with one clean printed scan. Handwriting and other alphabets were not tested.
 - A sentence that runs over a page break is cut in two.
+- The yellow mark ends at a full stop. A heading without one is marked together with the sentence after it.
+- German questions need [another embedding model](../README.md#-and-in-german), and the answer may still come in
+  English.
 
 ## What the numbers do not show
 
