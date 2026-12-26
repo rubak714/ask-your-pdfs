@@ -21,6 +21,11 @@ class OllamaModels:
         host = self.client._client.base_url.host
         if host not in THIS_COMPUTER:
             raise ModelError(f"OLLAMA_HOST is '{host}'. Your files would go to another computer.")
+        for model in (settings.chat_model, settings.embed_model):
+            if model.endswith("cloud"):  # Ollama runs these on its own servers
+                raise ModelError(
+                    f"'{model}' runs in the cloud. Your files would leave this computer."
+                )
         # nomic-embed-text is trained with a task prefix and retrieves worse without it.
         nomic = "nomic-embed" in settings.embed_model
         self.document_prefix = "search_document: " if nomic else ""

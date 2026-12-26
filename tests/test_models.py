@@ -14,3 +14,15 @@ def test_an_ollama_server_on_another_computer_is_refused(monkeypatch):
 def test_ollama_on_this_computer_is_accepted(monkeypatch, host):
     monkeypatch.setenv("OLLAMA_HOST", host)
     OllamaModels(Settings())
+
+
+@pytest.mark.parametrize("name", ["gpt-oss:120b-cloud", "kimi-k2.5:cloud"])
+def test_a_model_in_the_ollama_cloud_is_refused(name):
+    with pytest.raises(ModelError, match="cloud"):
+        OllamaModels(Settings(chat_model=name))
+
+
+def test_the_nomic_model_gets_the_prefixes_it_was_trained_with():
+    models = OllamaModels(Settings(embed_model="nomic-embed-text"))
+    assert (models.document_prefix, models.query_prefix) == ("search_document: ", "search_query: ")
+    assert OllamaModels(Settings(embed_model="bge-m3")).query_prefix == ""
