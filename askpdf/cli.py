@@ -23,7 +23,7 @@ def cmd_index(args, index, models) -> int:
     report = index.sync(Path(args.path), log=print)
     print(
         f"\n{report.added} indexed, {report.unchanged} unchanged, "
-        f"{report.removed} removed, {report.failed} skipped"
+        f"{report.copies} copies, {report.removed} removed, {report.failed} skipped"
     )
     return 1 if report.failed else 0
 

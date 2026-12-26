@@ -71,6 +71,7 @@ class IndexReport:
     unchanged: int = 0
     removed: int = 0
     failed: int = 0
+    copies: int = 0
 
 
 def _sha256(path: Path) -> str:
@@ -210,10 +211,24 @@ class Index:
         )
         known = {row["path"]: row["sha256"] for row in self.files()}
         report = IndexReport()
+        # A file that moved must be forgotten first, or its new place would look like a copy.
+        for path in known:
+            gone = not Path(path).exists()
+            if gone and folder and Path(path).is_relative_to(target):
+                self.remove_file(path)
+                report.removed += 1
+                log(f"removed  {Path(path).name}")
+        indexed = {row["sha256"]: row["path"] for row in self.files()}
         for path in found:
             digest = _sha256(path)
             if known.get(str(path)) == digest:
                 report.unchanged += 1
+                continue
+            if digest in indexed:
+                # A copy would fill the few places in the answer with the same page twice.
+                self.remove_file(str(path))
+                report.copies += 1
+                log(f"copy     {path.name}: same as {Path(indexed[digest]).name}")
                 continue
             try:
                 pages, ocr_pages, count = self.add_file(path, digest)
@@ -225,15 +240,9 @@ class Index:
                 log(f"skipped  {path.name}: {error}")
                 continue
             report.added += 1
+            indexed[digest] = str(path)
             scanned = f", {ocr_pages} read with OCR" if ocr_pages else ""
             log(f"indexed  {path.name}: {pages} pages{scanned}, {count} chunks")
-        if folder:
-            present = {str(p) for p in found}
-            for path in known:
-                if Path(path).is_relative_to(target) and path not in present:
-                    self.remove_file(path)
-                    report.removed += 1
-                    log(f"removed  {Path(path).name}")
         return report
 
     # Searching

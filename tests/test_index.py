@@ -103,3 +103,13 @@ def test_a_failed_update_keeps_the_old_version(index, models, folder, monkeypatc
     with pytest.raises(ModelError):
         index.sync(folder)
     assert index.search("E24 water does not drain")[0].name == "dishwasher-manual.pdf"
+
+
+def test_a_copy_of_a_file_is_not_indexed_twice(index, folder):
+    manual, copy = folder / "dishwasher-manual.pdf", folder / "manual (1).pdf"
+    copy.write_bytes(manual.read_bytes())
+    report = index.sync(folder)
+    assert (report.added, report.copies) == (2, 1)
+    manual.unlink()
+    assert index.sync(folder).added == 1  # now the copy is the only one left
+    assert index.search("E24 water does not drain")[0].name == "manual (1).pdf"
