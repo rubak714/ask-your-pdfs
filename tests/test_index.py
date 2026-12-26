@@ -130,3 +130,18 @@ def test_progress_reaches_the_end(index, folder):
     seen = []
     index.sync(folder, progress=lambda name, done, total: seen.append((name, done, total)))
     assert seen == [("dishwasher-manual.pdf", 5, 5), ("employee-handbook.pdf", 6, 6)]
+
+
+def test_search_can_stay_inside_one_file(index, folder):
+    index.sync(folder)
+    path = index.find_file("handbook")
+    for mode in ("hybrid", "vector", "keyword"):
+        found = index.search("water filter and days of leave", mode=mode, path=path)
+        assert found and {c.name for c in found} == {"employee-handbook.pdf"}
+
+
+def test_an_unclear_file_name_lists_the_choices(index, folder):
+    index.sync(folder)
+    for name in ("pdf", "tax"):
+        with pytest.raises(ValueError, match="dishwasher-manual.pdf, employee-handbook.pdf"):
+            index.find_file(name)

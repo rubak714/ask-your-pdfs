@@ -154,6 +154,15 @@ class Index:
         with self._db() as db:
             return db.execute("SELECT * FROM files ORDER BY path").fetchall()
 
+    def find_file(self, name: str) -> str:
+        """The path of an indexed file, from any part of its name."""
+        rows = [r for r in self.files() if name.lower() in r["name"].lower()]
+        exact = [r for r in rows if r["name"].lower() == name.lower()]
+        if len(exact or rows) != 1:
+            names = ", ".join(r["name"] for r in rows or self.files())
+            raise ValueError(f"'{name}' does not name exactly one file. Choose from: {names}")
+        return (exact or rows)[0]["path"]
+
     def remove_file(self, path: str) -> None:
         self.vectors.delete(where={"path": path})
         with self._db() as db:
@@ -267,34 +276,40 @@ class Index:
 
     # Searching
 
-    def _vector_ids(self, question: str) -> list[str]:
+    def _vector_ids(self, question: str, path: str | None) -> list[str]:
         result = self.vectors.query(
             query_embeddings=[self.models.embed_query(question)],
             n_results=min(CANDIDATES, self.vectors.count()),
+            where={"path": path} if path else None,
             include=[],
         )
         return result["ids"][0]
 
-    def _keyword_ids(self, question: str) -> list[str]:
+    def _keyword_ids(self, question: str, path: str | None) -> list[str]:
         query = keyword_query(question)
         if not query:
             return []
         with self._db() as db:
             rows = db.execute(
-                "SELECT id FROM chunks_fts WHERE chunks_fts MATCH ? ORDER BY rank LIMIT ?",
-                (query, CANDIDATES),
+                "SELECT id FROM chunks_fts WHERE chunks_fts MATCH :query "
+                "AND (:path IS NULL OR id IN (SELECT id FROM chunks WHERE path = :path)) "
+                "ORDER BY rank LIMIT :limit",
+                {"query": query, "path": path, "limit": CANDIDATES},
             ).fetchall()
         return [row["id"] for row in rows]
 
-    def search(self, question: str, k: int = TOP_K, mode: Mode = "hybrid") -> list[Chunk]:
+    def search(
+        self, question: str, k: int = TOP_K, mode: Mode = "hybrid", path: str | None = None
+    ) -> list[Chunk]:
+        """The best chunks for a question, from all files or only from the one at `path`."""
         self._check_model(claim=False)
         if self.vectors.count() == 0:
             raise IndexNotReady("Nothing is indexed yet. Run: askpdf index path/to/your/pdfs")
         rankings = []
         if mode in ("hybrid", "vector"):
-            rankings.append(self._vector_ids(question))
+            rankings.append(self._vector_ids(question, path))
         if mode in ("hybrid", "keyword"):
-            rankings.append(self._keyword_ids(question))
+            rankings.append(self._keyword_ids(question, path))
         ids = merge_rankings(rankings)[:k]
         with self._db() as db:
             marks = ",".join("?" * len(ids))

@@ -82,6 +82,6 @@ def parse_reply(reply: str, chunks: list[Chunk]) -> Answer:
     return Answer((text + reply[position:]).strip(), True, cited, chunks)
 
 
-def ask(index: Index, models: OllamaModels, question: str) -> Answer:
-    chunks = index.search(question)
+def ask(index: Index, models: OllamaModels, question: str, path: str | None = None) -> Answer:
+    chunks = index.search(question, path=path)
     return parse_reply(models.chat(SYSTEM, build_prompt(question, chunks)), chunks)

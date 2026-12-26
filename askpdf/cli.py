@@ -36,7 +36,7 @@ def cmd_index(args, index, models) -> int:
 
 
 def cmd_ask(args, index, models) -> int:
-    answer = ask(index, models, args.question)
+    answer = ask(index, models, args.question, index.find_file(args.file) if args.file else None)
     print(answer.text)
     if answer.cited:
         print("\nSources")
@@ -91,6 +91,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = commands.add_parser("ask", help="answer a question and show the pages it came from")
     p.add_argument("question")
+    p.add_argument("--file", help="search only in this file, part of its name is enough")
     p.set_defaults(run=cmd_ask)
 
     p = commands.add_parser("chunks", help="show what is retrieved, without asking the model")
