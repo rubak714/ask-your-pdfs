@@ -16,6 +16,11 @@
   h1 { font-size:1.5rem; margin:0; }
   h2 { font-size:1rem; margin:24px 0 8px; }
   .muted { color:var(--muted); font-size:.9rem; }
+  #tiles { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin:18px 0 0; }
+  #tiles div { background:var(--card); border:1px solid var(--line); border-left:5px solid var(--tile); border-radius:8px; padding:10px 14px; }
+  #tiles div:nth-child(1) { --tile:#0f766e; } #tiles div:nth-child(2) { --tile:#2563eb; }
+  #tiles div:nth-child(3) { --tile:#d97706; } #tiles div:nth-child(4) { --tile:#7c3aed; }
+  #tiles dt { color:var(--muted); font-size:.82rem; } #tiles dd { margin:0; font-size:1.5rem; font-weight:700; }
   form { display:flex; gap:8px; margin:20px 0; }
   input { flex:1; min-width:0; font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:11px 14px; }
   button { font:inherit; cursor:pointer; }
@@ -32,6 +37,7 @@
   figure { margin:0; position:sticky; top:16px; }
   figure img { width:100%; display:block; background:#fff; border:1px solid var(--line); border-radius:8px; }
   figcaption { margin-bottom:8px; }
+  @media (max-width: 560px) { #tiles { grid-template-columns:repeat(2, 1fr); } }
   @media (max-width: 800px) { #result { grid-template-columns:minmax(0,1fr); } figure { position:static; } }
 </style>
 </head>
@@ -39,6 +45,7 @@
 <main>
   <h1>Ask your PDFs</h1>
   <div class="muted" id="files">Loading files…</div>
+  <dl id="tiles"></dl>
   <form id="form">
     <input id="question" aria-label="Question" placeholder="Ask about your files" maxlength="2000" required>
     <button id="send">Ask</button>
@@ -155,10 +162,17 @@ $('form').onsubmit = async event => {
 };
 
 fetch('/api/files').then(r => r.json()).then(files => {
-  const pages = files.reduce((sum, f) => sum + f.pages, 0);
   $('files').textContent = files.length
-    ? `${files.length} ${files.length === 1 ? 'file' : 'files'}, ${pages} pages. Everything stays on this computer.`
+    ? 'Everything stays on this computer.'
     : 'Nothing is indexed yet. Run: askpdf index path/to/your/pdfs';
+  const sum = key => files.reduce((total, f) => total + f[key], 0).toLocaleString('en');
+  const tiles = [['Files', files.length], ['Pages', sum('pages')],
+    ['Read with OCR', sum('ocr_pages')], ['Passages', sum('chunks')]];
+  $('tiles').replaceChildren(...tiles.map(([name, value]) => {
+    const tile = make('div', {});
+    tile.append(make('dt', { textContent: name }), make('dd', { textContent: value }));
+    return tile;
+  }));
 });
 </script>
 </body>
