@@ -1,24 +1,34 @@
-<div align="center">
-
 # Ask your PDFs
 
-### Ask a question, get the answer, and see the page it came from.
+**Where does it say that?** Ask your own PDFs a question, get the answer, and see the sentence marked on
+its page. It runs on your own computer with [Ollama](https://ollama.com): no API key, no upload, 0 €.
 
-It runs on your own computer with [Ollama](https://ollama.com). No API key, and no file is uploaded anywhere.
-
-![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)
 [![CI](https://github.com/rubak714/ask-your-pdfs/actions/workflows/ci.yml/badge.svg)](https://github.com/rubak714/ask-your-pdfs/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-0b5c56)](LICENSE)
+![Python 3.11 or newer](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)
+![Ollama](https://img.shields.io/badge/ollama-local-111827?logo=ollama&logoColor=white)
+![Qwen3 4B](https://img.shields.io/badge/model-Qwen3%204B-6D28D9)
+![Chroma](https://img.shields.io/badge/chroma-vectors-F97316)
+![SQLite](https://img.shields.io/badge/sqlite-keywords-003B57?logo=sqlite&logoColor=white)
+![FastAPI](https://img.shields.io/badge/fastapi-web%20page-009688?logo=fastapi&logoColor=white)
+![Tested on Linux and Windows](https://img.shields.io/badge/tested%20on-Linux%20%7C%20Windows-0aac23)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0F766E)](LICENSE)
 
-[Quick start](#-quick-start) ·
-[What it does](#-what-it-does) ·
-[By the numbers](#-by-the-numbers) ·
-[How it works](#-how-it-works) ·
-[Who did what](#-how-this-was-built-honestly)
+![The web page: four coloured numbers, a question, the answer with a numbered source, and the scanned page with the sentence marked in yellow](docs/screenshots/answer.png)
 
-</div>
+> [!IMPORTANT]
+> **Small models make mistakes.** That is why every answer comes with its page. An AI assistant wrote most
+> of this project, and I say [exactly which parts](docs/AI_ASSISTANCE.md).
 
-<p align="center"><img src="docs/screenshot.png" alt="The web page: a question about a tenant notice, the answer with numbered sources, and the scanned page it came from" width="900"></p>
+⏱️ **In a hurry?** Look at the [results](#-results), one [incident report](docs/incident-reports/04-the-flattering-exam.md)
+and the [troubleshooting tree](docs/TROUBLESHOOTING.md).
+
+| 🔎 Understand | 🛠️ Use | ✅ Check |
+|---|---|---|
+| [The problem](#-the-problem) | [Start it](#-start-it) | [Results](#-results) |
+| [How it works](#-how-it-works) | [Ask better](#-ask-better) | [Tests](#-tests) |
+| [Decisions](#-decisions-and-their-price) | [Play with it](#%EF%B8%8F-try-to-fool-it) | [Security](#-security) |
+| [Engineering Footprints](#-rubaiyas-engineering-footprints) | [Troubleshooting](docs/TROUBLESHOOTING.md) | [What went wrong](#-what-went-wrong-on-the-way) |
+| [Real work](#-what-it-has-to-do-with-real-work) | [Steps for a first run](docs/LEARNING_JOURNAL.md) | [Limits](#-limits-and-next-steps) |
 
 ## 🧭 The problem
 
