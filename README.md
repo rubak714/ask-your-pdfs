@@ -202,6 +202,19 @@ The path to this project, with its wrong turns. The [whole page](docs/FOOTPRINTS
 | [Change the index last](docs/adr/0005-embed-first-write-last.md) | an interrupted run must not lose a file | the file starts again from its beginning |
 | [No framework](docs/adr/0006-no-framework.md) | every step can be read and tested | new file types are written by hand |
 
+## 🐞 What went wrong on the way
+
+These are real defects that were found and fixed in this project:
+
+| Defect | How it was found | What changed |
+|---|---|---|
+| A correct answer pointed to the wrong page | reading the answers, not only the score | every citation is [compared with the text](docs/incident-reports/01-the-wrong-page.md) |
+| The last page "did not exist" | a test with a blank page | [blank pages count](docs/incident-reports/02-the-missing-last-page.md) |
+| A failed update deleted the old version | asking what happens if Ollama stops here | the index [changes last](docs/incident-reports/03-the-interrupted-file.md) |
+| The better model was better mostly on questions it knew | 38 new questions | [only new questions](docs/incident-reports/04-the-flattering-exam.md) are shown on this page |
+| A copied PDF took two of the five places | a folder with a copy | copies are found by their content |
+| One setting could send the text to another computer | reading the privacy promise again | such a setting is refused |
+
 ## ⚠️ Good to know
 
 - Small models make mistakes. The page is shown so that you can check.
