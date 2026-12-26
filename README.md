@@ -20,15 +20,19 @@ It runs on your own computer with [Ollama](https://ollama.com). No API key, and 
 
 <p align="center"><img src="docs/screenshot.png" alt="The web page: a question about a tenant notice, the answer with numbered sources, and the scanned page it came from" width="900"></p>
 
-## 👋 Hi, I am Rubaiya
+## 🧭 The problem
 
-I am a Master's graduate in IT, based in Germany, with a passion for machine learning and IT
-infrastructure. This project sits between the two: a language model that has to run on
-ordinary hardware, and has to show where its answers come from.
+The answer is somewhere in a manual, a contract or a scan. Searching has its traps:
 
-> **To be clear from the start:** Claude, an AI assistant, wrote the code, the tests and this
-> README. I chose the project and set the direction. The details are in
-> [How this was built](#-how-this-was-built-honestly).
+- **Ctrl+F needs the exact word.** The question says "holiday", the handbook says "paid leave".
+- **A scan has no words at all.** It is a photo of a page.
+- **A chatbot sounds sure,** also when it invents something, and it does not say where to look.
+- **Private files do not belong on a foreign server.** Payslips and contracts are PDFs too.
+
+**Goals:** find the right page, answer from this page only, show the proof, say no if there is none, and
+keep everything on this computer.
+
+**Not a goal:** summaries of whole books, editing PDFs, or a server for a whole company.
 
 ## 🚀 Quick start
 
