@@ -218,9 +218,14 @@ class Index:
                 self.remove_file(path)
                 report.removed += 1
                 log(f"removed  {Path(path).name}")
-        indexed = {row["sha256"]: row["path"] for row in self.files()}
-        for path in found:
-            digest = _sha256(path)
+        digests = {path: _sha256(path) for path in found}
+        # Only files that still have this content count, or two files that swap would both be lost.
+        indexed = {
+            row["sha256"]: row["path"]
+            for row in self.files()
+            if digests.get(Path(row["path"]), row["sha256"]) == row["sha256"]
+        }
+        for path, digest in digests.items():
             if known.get(str(path)) == digest:
                 report.unchanged += 1
                 continue

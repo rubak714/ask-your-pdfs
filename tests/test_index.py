@@ -113,3 +113,14 @@ def test_a_copy_of_a_file_is_not_indexed_twice(index, folder):
     manual.unlink()
     assert index.sync(folder).added == 1  # now the copy is the only one left
     assert index.search("E24 water does not drain")[0].name == "manual (1).pdf"
+
+
+def test_two_files_that_swap_names_are_both_found(index, folder):
+    index.sync(folder)
+    a, b = folder / "dishwasher-manual.pdf", folder / "employee-handbook.pdf"
+    manual, handbook = a.read_bytes(), b.read_bytes()
+    a.write_bytes(handbook)
+    b.write_bytes(manual)
+    assert index.sync(folder).copies == 0
+    assert index.search("E24 water does not drain")[0].name == "employee-handbook.pdf"
+    assert index.search("annual leave days")[0].name == "dishwasher-manual.pdf"
