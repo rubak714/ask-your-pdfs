@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ask-your-pdfs"
-version = "0.1.0"
+version = "0.2.0"
 description = "Ask questions about your own PDFs and get answers with the page they came from. Runs entirely on your machine."
 readme = "README.md"
 license = "MIT"
