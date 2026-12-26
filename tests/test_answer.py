@@ -3,7 +3,7 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
-from askpdf.answer import ask, parse_reply
+from askpdf.answer import ask, parse_reply, passage
 from askpdf.evaluate import RetrievalScore, contains_expected, load_questions, score_retrieval
 from askpdf.index import Chunk
 from askpdf.web import create_app
@@ -96,3 +96,11 @@ def test_web_rejects_bad_input(client):
     assert client.get("/api/files/0/pages/999").status_code == 404
     assert client.get("/api/files/99/pages/1").status_code == 404
     assert client.get("/api/files", headers={"host": "evil.example"}).status_code == 400
+
+
+def test_the_passage_is_the_sentence_that_supports_the_answer(index, folder):
+    index.sync(folder)
+    chunk = index.search("E24 water does not drain")[0]
+    text = passage("E24 means that the water does not drain.", chunk)
+    assert text.startswith("E24: water does not drain")
+    assert "E18" not in text

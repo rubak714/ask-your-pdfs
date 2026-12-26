@@ -11,7 +11,7 @@ OVERLAP_CHARS = 150
 _BOUNDARY = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(])|\n+")
 
 
-def _pieces(text: str, max_chars: int) -> list[str]:
+def pieces(text: str, max_chars: int) -> list[str]:
     """Sentences or lines, with anything longer than a chunk cut at spaces."""
     out = []
     for piece in _BOUNDARY.split(text):
@@ -32,7 +32,7 @@ def split_text(
     chunks: list[str] = []
     current: list[str] = []
     size = 0
-    for piece in _pieces(text, max_chars):
+    for piece in pieces(text, max_chars):
         if current and size + len(piece) + 1 > max_chars:
             chunks.append(" ".join(current))
             # Repeat the tail, so a fact on the seam is whole in at least one chunk.

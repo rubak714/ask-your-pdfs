@@ -3,6 +3,7 @@
 import re
 from dataclasses import dataclass
 
+from .chunk import MAX_CHARS, pieces
 from .index import Chunk, Index, useful_words
 from .models import OllamaModels
 
@@ -80,6 +81,16 @@ def parse_reply(reply: str, chunks: list[Chunk]) -> Answer:
         cited += [chunks[n - 1] for n in kept if chunks[n - 1] not in cited]
         text += claim + (f"[{', '.join(map(str, kept))}]" if kept else "")
     return Answer((text + reply[position:]).strip(), True, cited, chunks)
+
+
+def passage(answer: str, chunk: Chunk) -> str:
+    """The sentence of an excerpt that shares the most wording with the answer."""
+    words = set(re.findall(r"\w+", answer.lower()))
+
+    def shared(sentence: str) -> int:
+        return len(words & set(useful_words(sentence)))
+
+    return max(pieces(chunk.text, MAX_CHARS), key=shared)
 
 
 def ask(index: Index, models: OllamaModels, question: str, path: str | None = None) -> Answer:
