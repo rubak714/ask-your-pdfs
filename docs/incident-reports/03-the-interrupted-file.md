@@ -5,7 +5,7 @@
 **The first way:** a file has changed, so it is indexed again. The old text was removed first. When Ollama
 then stopped, the old version was gone and the new one was not there.
 
-**The second way:** the run was interrupted between two pages. The vectors of the first half stayed in Chroma,
+**The second way:** the run was interrupted in the middle of a long file. The vectors of the first half stayed in Chroma,
 but no list knew them. They took places in the search results and led to nothing.
 
 **The fix:** first embed the whole file, then change the index. See
