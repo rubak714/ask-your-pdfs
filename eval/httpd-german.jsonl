@@ -1,0 +1,30 @@
+{"question": "Wie viele Sekunden bleibt eine Nonce der Digest-Authentifizierung gültig?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [465, 1105], "expect": ["300"]}
+{"question": "Welche Brotli-Kompressionsqualität wird verwendet, wenn ich keine einstelle?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [559, 1107], "expect": ["5"]}
+{"question": "Wie lange darf ein Dokument standardmäßig höchstens im Cache bleiben?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [574, 1108], "expect": [["86400", "24 Stunden", "ein Tag", "einen Tag"]]}
+{"question": "Warum verwendet mod_cgid einen eigenen Daemon, um CGI-Skripte zu starten?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [590], "expect": [["fork", "forken"]]}
+{"question": "Welche Ports können Clients standardmäßig mit CONNECT über den Proxy erreichen?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [828, 1104], "expect": ["443", "563"]}
+{"question": "Von welcher Art FastCGI-Backend geht der Proxy standardmäßig aus?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [834], "expect": ["FPM"]}
+{"question": "Mit welchem Faktor wird das Ablaufdatum aus dem Last-Modified-Datum berechnet?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [573, 1108], "expect": ["0.1"]}
+{"question": "Wie viel seiner Laufzeit ist übrig, wenn ein verwaltetes Zertifikat erneuert wird?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [757, 1116], "expect": ["33"]}
+{"question": "Wie viele interne Weiterleitungen sind erlaubt, bevor der Server eine Anfrage abbricht?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [415, 1114], "expect": ["10"]}
+{"question": "Wie viele Einträge fasst das Push-Tagebuch des HTTP/2-Servers standardmäßig?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [659, 1112], "expect": ["256"]}
+{"question": "Wie heißt das Cookie zur Benutzerverfolgung standardmäßig?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [975, 1109], "expect": ["Apache"]}
+{"question": "Wie viele Tippfehler in einem Dateinamen kann das Rechtschreibmodul korrigieren?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [919], "expect": [["1", "ein", "einen", "eine", "einzigen"]]}
+{"question": "Welcher Anfrage-Header wird geprüft, damit andere Seiten meine Bilder nicht einbinden?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [165, 166, 877], "expect": [["Referer"]]}
+{"question": "Welches Programm wandelt die IP-Adressen in einer fertigen Logdatei in Hostnamen um?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [5, 68, 310, 344], "expect": ["logresolve"]}
+{"question": "Wie kann ich meine Konfigurationsdateien auf Fehler prüfen, ohne den Server zu starten?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [42, 312, 318], "expect": [["configtest", "-t"]]}
+{"question": "Welche httpd-Option listet die geladenen statischen und dynamischen Module auf?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [312], "expect": ["-M"]}
+{"question": "Worauf muss AllowOverride stehen, damit ErrorDocument in einer .htaccess-Datei funktioniert?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [88, 399], "expect": ["FileInfo"]}
+{"question": "Wie schalte ich .htaccess-Dateien vollständig ab?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [257, 259, 357], "expect": ["AllowOverride None"]}
+{"question": "Wie muss eine IPv6-Adresse in einer Listen-Direktive geschrieben werden?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [91, 441, 989], "expect": [["klammer", "klammern"]]}
+{"question": "Welcher virtuelle Host antwortet, wenn keiner der Namen zur Anfrage passt?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [130, 131, 441], "expect": [["erste"]]}
+{"question": "Was bedeutet ein Bindestrich in einem Eintrag des Zugriffsprotokolls?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [68], "expect": [["nicht verfügbar", "nicht vorhanden"]]}
+{"question": "Wie lange wartet eine Ident-Abfrage, bis sie abbricht?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [664, 1112], "expect": ["30"]}
+{"question": "Wie oft wiederholt der Server eine fehlgeschlagene LDAP-Anfrage?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [703, 1114], "expect": ["3"]}
+{"question": "Was muss ich tun, nachdem ich eine Datei geändert habe, die CacheFile geöffnet hält?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [632, 633], "expect": [["neu", "neustart", "starten"]]}
+{"question": "Wie viele Byte-Bereiche darf eine Anfrage verlangen, bevor stattdessen die ganze Datei gesendet wird?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [422, 1116], "expect": ["200"]}
+{"question": "Wie groß darf der XML-Körper einer Anfrage standardmäßig sein?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [417, 1114], "expect": ["1000000"]}
+{"question": "Warum brauche ich Root-Rechte, um den Server auf Port 80 zu starten?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [37], "expect": [["1024", "privilegiert"]]}
+{"question": "Was schreibt %b ins Zugriffsprotokoll, wenn kein Inhalt zurückgegeben wurde?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [69], "expect": ["-"]}
+{"question": "Wie viel freien Speicher in KByte darf jeder Allocator standardmäßig höchstens behalten?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [991, 1115], "expect": ["2048"]}
+{"question": "Wie lang ist die Warteschlange für wartende Verbindungen standardmäßig?", "file": "httpd-docs-2.4.33.en.pdf", "pages": [990], "expect": ["511"]}
