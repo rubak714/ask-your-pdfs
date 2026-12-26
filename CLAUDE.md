@@ -69,6 +69,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 # This project
 
 - Check: `ruff check . && ruff format --check . && pytest`. The tests replace Ollama with a fake, so they need no models.
-- A change to chunking, search or the prompt needs a new run of `askpdf eval` (see `eval/`), and new numbers in the README.
+- A change to chunking, search or the prompt needs a new run of `askpdf eval` (see `eval/`), then `python scripts/report.py`, which
+  writes the numbers into the README and `docs/results.md`. Never type a number there by hand.
 - Chunks must never cross a page boundary. The page in a citation depends on it.
 - Nothing may send file contents or questions off the computer.
