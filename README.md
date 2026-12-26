@@ -238,22 +238,38 @@ tables confuse it, and a hidden order in a PDF can change the wording of an answ
 [full list](docs/LIMITATIONS.md) also says what a team would need. The next idea is to show hidden text in
 a PDF as a warning.
 
-## 🧑‍💻 How this was built (honestly)
+<details>
+<summary>📁 Folders in this repository</summary>
 
-| Job | 🤖 Claude | 🙋 Me |
-|---|:---:|:---:|
-| Picked the project, from a guide of weekend coding projects | | ✅ |
-| Asked for it to go further than the guide | | ✅ |
-| Chose the [coding guidelines](CLAUDE.md) it had to follow | | ✅ |
-| Set the rule that this page says honestly who did what | | ✅ |
-| Chose the extra features: keyword search, OCR, the web page, checked citations | ✅ | |
-| Wrote the code, the tests and this README | ✅ | |
-| Wrote the test questions and ran the measurements, on a cloud Linux machine | ✅ | |
-| Ran it on my own laptop | | not yet |
+```
+askpdf/        the program: reading, searching, answering, marking, web page
+samples/       three fictional PDFs, made by scripts/make_samples.py
+eval/          questions with known answers, and every measured result
+scripts/       experiments, and the report that writes the results
+tests/         automatic tests
+docs/          architecture, decisions, incident reports, results, footprints
+```
 
-The general part of `CLAUDE.md` comes from
-[andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (MIT).
+</details>
 
-## License
+<details>
+<summary>📖 Sources</summary>
 
-[MIT](LICENSE)
+- [Ollama](https://docs.ollama.com/), [Chroma](https://docs.trychroma.com/) and [SQLite FTS5](https://www.sqlite.org/fts5.html)
+- [pypdf](https://pypdf.readthedocs.io/), [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) and [RapidOCR](https://github.com/RapidAI/RapidOCR)
+- [EmbeddingGemma](https://ai.google.dev/gemma/docs/embeddinggemma/model_card), with the prefixes it was trained with
+- [Apache HTTP Server documentation](https://archive.apache.org/dist/httpd/docs/), the exam
+
+</details>
+
+[MIT License](LICENSE)
+
+## 🙋 Who made this
+
+I am Rubaiya, a Master's graduate in IT, based in Germany, with a passion for machine learning and IT
+infrastructure. I chose this project, asked for it to go further than its guide, and set the rules for it.
+
+🤝 **Credit to Claude:** the AI assistant designed and wrote the code, the tests and the first version of
+these pages, and ran the measurements on a cloud computer. What I have personally run and reviewed is
+recorded in my [learning journal](docs/LEARNING_JOURNAL.md) and in [who did what](docs/AI_ASSISTANCE.md).
+Today it says "not yet", and it changes only when it is true.
