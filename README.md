@@ -231,14 +231,12 @@ files. More: [security notes](SECURITY.md)
 | Refusing remote servers | data protection by design |
 | Embed first, write last | updates that can be interrupted |
 
-## ⚠️ Good to know
+## 🚧 Limits and next steps
 
-- Small models make mistakes. The page is shown so that you can check.
-- Page numbers count from the start of the file, as PDF viewers do. The number printed on the page can differ.
-- Tables and multi-column pages can come out of a PDF in a confusing order.
-- OCR handles printed text in Latin letters. Handwriting was not tested.
-- The index in `.askpdf/` holds the text of your files. Treat it like the files themselves.
-- `askpdf` only talks to Ollama. Ollama itself may contact ollama.com, for example to look for updates.
+The most important limits: it cannot summarise a whole file, it does not remember the last question, wild
+tables confuse it, and a hidden order in a PDF can change the wording of an answer. The
+[full list](docs/LIMITATIONS.md) also says what a team would need. The next idea is to show hidden text in
+a PDF as a warning.
 
 ## 🧑‍💻 How this was built (honestly)
 
