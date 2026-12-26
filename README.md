@@ -48,21 +48,22 @@ keep everything on this computer.
 
 The way of one question, step by step, and what is stored: [architecture](docs/ARCHITECTURE.md)
 
-## 🚀 Quick start
+## 🚀 Start it
 
-You need Python 3.11 or newer, [Ollama](https://ollama.com/download), and about 4 GB of free disk space.
+You need Python 3.11 or newer, [Ollama](https://ollama.com/download) and about 4 GB of free disk space.
 
 ```bash
 ollama pull qwen3:4b-instruct-2507-q4_K_M
 ollama pull nomic-embed-text
 
-git clone https://github.com/rubak714/ask-your-pdfs.git
+git clone https://github.com/rubak714/ask-your-pdfs
 cd ask-your-pdfs
 python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -e .
 
-askpdf index samples             # three small fictional PDFs, one of them a scan
+askpdf check                       # is Ollama running, are both models there?
+askpdf index samples               # three small fictional PDFs, one of them a scan
 askpdf ask "What does error E24 mean?"
 ```
 
@@ -73,11 +74,11 @@ Sources
   [1] dishwasher-manual.pdf, page 4
 ```
 
-Then point it at your own folder and open the web page:
+Then take your own folder and open the web page:
 
 ```bash
 askpdf index ~/Documents/manuals
-askpdf serve                     # http://127.0.0.1:8000
+askpdf serve                       # http://127.0.0.1:8000
 ```
 
 ## 🧰 What it does
