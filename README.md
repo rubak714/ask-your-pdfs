@@ -146,6 +146,27 @@ default model was chosen.
 A script writes these numbers, nobody types them. 30 questions are a small test, so two questions more or
 less can be luck. All tables and every wrong answer: [results](docs/results.md)
 
+### 🇩🇪 And in German?
+
+The default search model is made for English. German questions about the English manual found the right page
+in 53% of the cases. With [EmbeddingGemma](https://ollama.com/library/embeddinggemma), which knows more than 100 languages, it was 83%:
+
+<!-- languages:start -->
+| Embedding model | English, new | English, first | German |
+| --- | --- | --- | --- |
+| nomic-embed-text (default) | 97% | 93% | 53% |
+| embeddinggemma | 97% | 100% | 83% |
+<!-- languages:end -->
+
+So for German questions or files, use this one. The files have to be indexed again:
+
+```bash
+ollama pull embeddinggemma
+export ASKPDF_EMBED_MODEL=embeddinggemma      # PowerShell: $env:ASKPDF_EMBED_MODEL="embeddinggemma"
+export ASKPDF_INDEX_DIR=.askpdf-german        # keeps the other index
+askpdf index ~/Documents
+```
+
 ## ⚠️ Good to know
 
 - Small models make mistakes. The page is shown so that you can check.
