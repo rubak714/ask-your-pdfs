@@ -21,7 +21,7 @@
   #tiles div:nth-child(1) { --tile:#0f766e; } #tiles div:nth-child(2) { --tile:#2563eb; }
   #tiles div:nth-child(3) { --tile:#d97706; } #tiles div:nth-child(4) { --tile:#7c3aed; }
   #tiles dt { color:var(--muted); font-size:.82rem; } #tiles dd { margin:0; font-size:1.5rem; font-weight:700; }
-  #scope { border:0; padding:0; margin:18px 0 0; max-height:7.5rem; overflow:auto; }
+  #scope { border:0; padding:0; margin:18px 0 0; max-height:9.5rem; overflow:auto; }
   #scope label { display:inline-block; margin:6px 6px 0 0; }
   #scope input { position:absolute; opacity:0; width:auto; }
   #scope span { display:block; border:1px solid var(--line); background:var(--card); border-radius:99px; padding:4px 14px; font-size:.88rem; cursor:pointer; }
@@ -43,6 +43,10 @@
   figure { margin:0; position:sticky; top:16px; }
   figure img { width:100%; display:block; background:#fff; border:1px solid var(--line); border-radius:8px; }
   figcaption { margin-bottom:8px; }
+  .n1 { --hue:#0f766e; } .n2 { --hue:#2563eb; } .n3 { --hue:#b45309; } .n4 { --hue:#7c3aed; } .n5 { --hue:#be185d; }
+  .cite, .source b { background:var(--hue); color:#fff; }
+  .source b { float:left; min-width:1.6em; margin-right:10px; text-align:center; border-radius:5px; }
+  .source[aria-pressed=true] { border-color:var(--hue); box-shadow:inset 4px 0 var(--hue); }
   @media (max-width: 560px) { #tiles { grid-template-columns:repeat(2, 1fr); } }
   @media (max-width: 800px) { #result { grid-template-columns:minmax(0,1fr); } figure { position:static; } }
 </style>
@@ -92,7 +96,7 @@ function renderAnswer(text) {
   $('answer').replaceChildren(...text.split(/(\[\d+(?:, \d+)*\])/).flatMap(part => {
     if (!/^\[\d/.test(part)) return [part];
     return part.match(/\d+/g).map(n => {
-      const button = make('button', { className: 'cite', textContent: n });
+      const button = make('button', { className: `cite n${n}`, textContent: n });
       button.setAttribute('aria-label', `Show source ${n}`);
       button.onclick = () => show(+n);
       return button;
@@ -103,10 +107,10 @@ function renderAnswer(text) {
 function renderSources(title, list) {
   $('sources-title').textContent = title;
   $('sources').replaceChildren(...list.map(s => {
-    const button = make('button', { className: 'source' });
+    const button = make('button', { className: `source n${s.number}` });
     button.dataset.number = s.number;
     button.append(
-      make('strong', { textContent: `[${s.number}] ${s.name}, ${s.place}` }),
+      make('b', { textContent: s.number }), make('strong', { textContent: `${s.name}, ${s.place}` }),
       make('span', { textContent: passages[s.number] || s.text }));
     button.onclick = () => show(s.number);
     return button;
