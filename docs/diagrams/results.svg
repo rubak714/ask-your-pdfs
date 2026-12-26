@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 855" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif" aria-labelledby="t">
+<title id="t">Results on a manual of 1,125 pages</title>
+<rect width="1200" height="855" rx="20" fill="#f8fafc"/>
+<rect x="30" y="30" width="276" height="116" rx="14" fill="#fff" stroke="#e5e5e5"/>
+<rect x="30" y="44" width="6" height="88" rx="3" fill="#257de0"/>
+<text x="54" y="66" font-size="15" fill="#666666" font-weight="400" text-anchor="start">Right answers</text>
+<text x="54" y="116" font-size="38" fill="#191919" font-weight="700" text-anchor="start">26 of 30</text>
+<rect x="318" y="30" width="276" height="116" rx="14" fill="#fff" stroke="#e5e5e5"/>
+<rect x="318" y="44" width="6" height="88" rx="3" fill="#f47230"/>
+<text x="342" y="66" font-size="15" fill="#666666" font-weight="400" text-anchor="start">Right page cited</text>
+<text x="342" y="116" font-size="38" fill="#191919" font-weight="700" text-anchor="start">28 of 30</text>
+<rect x="606" y="30" width="276" height="116" rx="14" fill="#fff" stroke="#e5e5e5"/>
+<rect x="606" y="44" width="6" height="88" rx="3" fill="#00b894"/>
+<text x="630" y="66" font-size="15" fill="#666666" font-weight="400" text-anchor="start">Says it is not in the file</text>
+<text x="630" y="116" font-size="38" fill="#191919" font-weight="700" text-anchor="start">8 of 8</text>
+<rect x="894" y="30" width="276" height="116" rx="14" fill="#fff" stroke="#e5e5e5"/>
+<rect x="894" y="44" width="6" height="88" rx="3" fill="#6a4ce2"/>
+<text x="918" y="66" font-size="15" fill="#666666" font-weight="400" text-anchor="start">Typical time, 4 CPU cores</text>
+<text x="918" y="116" font-size="38" fill="#191919" font-weight="700" text-anchor="start">22 s</text>
+<rect x="30" y="170" width="564" height="350" rx="14" fill="#fff" stroke="#e5e5e5"/>
+<text x="54" y="204" font-size="18" fill="#191919" font-weight="700" text-anchor="start">Searching two ways finds more</text>
+<text x="54" y="226" font-size="13" fill="#666666" font-weight="400" text-anchor="start">Right page in first place</text>
+<rect x="54" y="242" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="72" y="252" font-size="13" fill="#666666" font-weight="400" text-anchor="start">new questions</text>
+<rect x="185" y="242" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="203" y="252" font-size="13" fill="#666666" font-weight="400" text-anchor="start">first questions</text>
+<text x="192" y="313" font-size="14" fill="#191919" font-weight="400" text-anchor="end">By meaning only</text>
+<path d="M204 285h203.2a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-203.2z" fill="#257de0"/>
+<text x="419.2" y="301" font-size="14" fill="#191919" font-weight="700" text-anchor="start">70%</text>
+<path d="M204 309h203.2a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-203.2z" fill="#f47230"/>
+<text x="419.2" y="325" font-size="14" fill="#191919" font-weight="700" text-anchor="start">70%</text>
+<text x="192" y="381" font-size="14" fill="#191919" font-weight="400" text-anchor="end">By keyword only</text>
+<path d="M204 353h153.9a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-153.9z" fill="#257de0"/>
+<text x="369.867" y="369" font-size="14" fill="#191919" font-weight="700" text-anchor="start">53%</text>
+<path d="M204 377h163.7a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-163.7z" fill="#f47230"/>
+<text x="379.733" y="393" font-size="14" fill="#191919" font-weight="700" text-anchor="start">57%</text>
+<text x="192" y="449" font-size="14" fill="#191919" font-weight="400" text-anchor="end">Both, merged</text>
+<path d="M204 421h222.9a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-222.9z" fill="#257de0"/>
+<text x="438.933" y="437" font-size="14" fill="#191919" font-weight="700" text-anchor="start">77%</text>
+<path d="M204 445h222.9a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-222.9z" fill="#f47230"/>
+<text x="438.933" y="461" font-size="14" fill="#191919" font-weight="700" text-anchor="start">77%</text>
+<rect x="606" y="170" width="564" height="350" rx="14" fill="#fff" stroke="#e5e5e5"/>
+<text x="630" y="204" font-size="18" fill="#191919" font-weight="700" text-anchor="start">Five excerpts are usually enough</text>
+<text x="630" y="226" font-size="13" fill="#666666" font-weight="400" text-anchor="start">Right page among the first 1 to 10 excerpts</text>
+<rect x="630" y="242" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="648" y="252" font-size="13" fill="#666666" font-weight="400" text-anchor="start">new questions</text>
+<rect x="761" y="242" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="779" y="252" font-size="13" fill="#666666" font-weight="400" text-anchor="start">first questions</text>
+<path d="M690 465h440" stroke="#e5e5e5"/>
+<text x="680" y="470" font-size="13" fill="#666666" font-weight="400" text-anchor="end">50%</text>
+<path d="M690 375h440" stroke="#e5e5e5"/>
+<text x="680" y="380" font-size="13" fill="#666666" font-weight="400" text-anchor="end">75%</text>
+<path d="M690 285h440" stroke="#e5e5e5"/>
+<text x="680" y="290" font-size="13" fill="#666666" font-weight="400" text-anchor="end">100%</text>
+<text x="690" y="487" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">1</text>
+<text x="787.778" y="487" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">3</text>
+<text x="885.556" y="487" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">5</text>
+<text x="1130" y="487" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">10</text>
+<path d="M885.556 279V465" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="893.556" y="453" font-size="13" fill="#666666" font-weight="400" text-anchor="start">used here: 5</text>
+<polyline points="690.0,369.0 738.9,309.0 787.8,297.0 836.7,297.0 885.6,297.0 934.4,285.0 983.3,285.0 1032.2,285.0 1081.1,285.0 1130.0,285.0" fill="none" stroke="#257de0" stroke-width="2.5"/>
+<circle cx="885.6" cy="297.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<polyline points="690.0,369.0 738.9,333.0 787.8,321.0 836.7,321.0 885.6,309.0 934.4,297.0 983.3,285.0 1032.2,285.0 1081.1,285.0 1130.0,285.0" fill="none" stroke="#f47230" stroke-width="2.5"/>
+<circle cx="885.6" cy="309.0" r="5" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<rect x="30" y="545" width="564" height="280" rx="14" fill="#fff" stroke="#e5e5e5"/>
+<text x="54" y="579" font-size="18" fill="#191919" font-weight="700" text-anchor="start">Two models, the same questions</text>
+<text x="54" y="601" font-size="13" fill="#666666" font-weight="400" text-anchor="start">Right answers, of 30</text>
+<rect x="54" y="617" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="72" y="627" font-size="13" fill="#666666" font-weight="400" text-anchor="start">new questions</text>
+<rect x="185" y="617" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="203" y="627" font-size="13" fill="#666666" font-weight="400" text-anchor="start">first questions</text>
+<text x="192" y="688" font-size="14" fill="#191919" font-weight="400" text-anchor="end">Qwen3 4B (default)</text>
+<path d="M204 660h252.5a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-252.5z" fill="#257de0"/>
+<text x="468.533" y="676" font-size="14" fill="#191919" font-weight="700" text-anchor="start">26</text>
+<path d="M204 684h262.4a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-262.4z" fill="#f47230"/>
+<text x="478.4" y="700" font-size="14" fill="#191919" font-weight="700" text-anchor="start">27</text>
+<text x="192" y="756" font-size="14" fill="#191919" font-weight="400" text-anchor="end">Llama 3.2 3B</text>
+<path d="M204 728h232.8a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-232.8z" fill="#257de0"/>
+<text x="448.8" y="744" font-size="14" fill="#191919" font-weight="700" text-anchor="start">24</text>
+<path d="M204 752h203.2a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-203.2z" fill="#f47230"/>
+<text x="419.2" y="768" font-size="14" fill="#191919" font-weight="700" text-anchor="start">21</text>
+<rect x="606" y="545" width="564" height="280" rx="14" fill="#fff" stroke="#e5e5e5"/>
+<text x="630" y="579" font-size="18" fill="#191919" font-weight="700" text-anchor="start">German needs another embedding model</text>
+<text x="630" y="601" font-size="13" fill="#666666" font-weight="400" text-anchor="start">Right page in the top 5</text>
+<rect x="630" y="617" width="12" height="12" rx="3" fill="#00b894"/>
+<text x="648" y="627" font-size="13" fill="#666666" font-weight="400" text-anchor="start">asked in English</text>
+<rect x="782" y="617" width="12" height="12" rx="3" fill="#6a4ce2"/>
+<text x="800" y="627" font-size="13" fill="#666666" font-weight="400" text-anchor="start">asked in German</text>
+<text x="768" y="688" font-size="14" fill="#191919" font-weight="400" text-anchor="end">nomic-embed-text</text>
+<path d="M780 660h282.1a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-282.1z" fill="#00b894"/>
+<text x="1074.13" y="676" font-size="14" fill="#191919" font-weight="700" text-anchor="start">97%</text>
+<path d="M780 684h153.9a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-153.9z" fill="#6a4ce2"/>
+<text x="945.867" y="700" font-size="14" fill="#191919" font-weight="700" text-anchor="start">53%</text>
+<text x="768" y="756" font-size="14" fill="#191919" font-weight="400" text-anchor="end">embeddinggemma</text>
+<path d="M780 728h282.1a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-282.1z" fill="#00b894"/>
+<text x="1074.13" y="744" font-size="14" fill="#191919" font-weight="700" text-anchor="start">97%</text>
+<path d="M780 752h242.7a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-242.7z" fill="#6a4ce2"/>
+<text x="1034.67" y="768" font-size="14" fill="#191919" font-weight="700" text-anchor="start">83%</text>
+</svg>
