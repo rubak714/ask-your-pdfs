@@ -1,5 +1,7 @@
 """The two things we ask Ollama for: embeddings and chat."""
 
+from collections.abc import Iterator
+
 import ollama
 
 from .config import Settings
@@ -40,17 +42,19 @@ class OllamaModels:
     def embed_query(self, text: str) -> list[float]:
         return self._embed([self.query_prefix + text])[0]
 
-    def chat(self, system: str, user: str) -> str:
+    def chat(self, system: str, user: str) -> Iterator[str]:
+        """The reply, piece by piece, as the model writes it."""
         model = self.settings.chat_model
         try:
-            reply = self.client.chat(
+            for part in self.client.chat(
                 model=model,
                 messages=[
                     {"role": "system", "content": system},
                     {"role": "user", "content": user},
                 ],
                 options={"temperature": 0, "seed": 1, "num_ctx": NUM_CTX},
-            )
+                stream=True,
+            ):
+                yield part.message.content or ""
         except (ollama.ResponseError, ConnectionError) as error:
             raise self._explain(error, model) from error
-        return reply.message.content or ""

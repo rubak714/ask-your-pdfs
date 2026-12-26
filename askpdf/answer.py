@@ -1,6 +1,7 @@
 """Ask the chat model, and check what it cites."""
 
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass
 
 from .chunk import MAX_CHARS, pieces
@@ -93,6 +94,19 @@ def passage(answer: str, chunk: Chunk) -> str:
     return max(pieces(chunk.text, MAX_CHARS), key=shared)
 
 
-def ask(index: Index, models: OllamaModels, question: str, path: str | None = None) -> Answer:
+def ask_in_steps(
+    index: Index, models: OllamaModels, question: str, path: str | None = None
+) -> Iterator[list[Chunk] | str | Answer]:
+    """First the excerpts, then the reply piece by piece, and last the checked answer."""
     chunks = index.search(question, path=path)
-    return parse_reply(models.chat(SYSTEM, build_prompt(question, chunks)), chunks)
+    yield chunks
+    parts = []
+    for part in models.chat(SYSTEM, build_prompt(question, chunks)):
+        parts.append(part)
+        yield part
+    yield parse_reply("".join(parts), chunks)
+
+
+def ask(index: Index, models: OllamaModels, question: str, path: str | None = None) -> Answer:
+    *_, answer = ask_in_steps(index, models, question, path)
+    return answer

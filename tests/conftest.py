@@ -35,7 +35,7 @@ class FakeModels:
 
     def chat(self, system, user):
         self.prompts.append(user)
-        return self.reply
+        yield from self.reply
 
 
 @pytest.fixture

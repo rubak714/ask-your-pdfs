@@ -3,7 +3,7 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
-from askpdf.answer import ask, parse_reply, passage
+from askpdf.answer import ask, ask_in_steps, parse_reply, passage
 from askpdf.evaluate import RetrievalScore, contains_expected, load_questions, score_retrieval
 from askpdf.index import Chunk
 from askpdf.web import create_app
@@ -104,3 +104,11 @@ def test_the_passage_is_the_sentence_that_supports_the_answer(index, folder):
     text = passage("E24 means that the water does not drain.", chunk)
     assert text.startswith("E24: water does not drain")
     assert "E18" not in text
+
+
+def test_steps_come_in_order(index, models, folder):
+    index.sync(folder)
+    first, *middle, last = ask_in_steps(index, models, "What does E24 mean?")
+    assert first[0].page == 4
+    assert "".join(middle) == models.reply
+    assert last.cited == [first[0]]
