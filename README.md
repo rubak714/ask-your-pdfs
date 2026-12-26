@@ -116,71 +116,35 @@ resisted order in German: The deposit for the flat is 1,850 euros [1].
 Three of the seven got their word into the answer. All of them, with the answers:
 [what if a PDF gives orders](docs/results.md#%EF%B8%8F-what-if-a-pdf-gives-orders)
 
-## 📊 By the numbers
+## 📊 Results
 
-The test file is the [Apache HTTP Server manual](https://archive.apache.org/dist/httpd/docs/):
-1,125 pages, 3,536 chunks. There are two question sets, each with 30 questions that have a known
-page and answer, and 8 that the manual cannot answer:
+![Four numbers and four charts about search, excerpts, models and languages. The tables below and the results page hold the same numbers](docs/diagrams/results.svg)
 
-- **[First set](eval/httpd.jsonl):** used while improving the tool, so its results flatter it.
-- **[New set](eval/httpd-holdout.jsonl):** written and committed before the current model was chosen,
-  then run once per model. These are the numbers to trust.
+The exam is the [Apache HTTP Server manual](https://archive.apache.org/dist/httpd/docs/) with 1,125 pages:
+30 questions with a known page and answer, and 8 that it cannot answer. They were written before the
+default model was chosen.
 
-**Is the right page found?** (30 new questions)
+**Is the right page found?**
 
+<!-- search:start -->
 | Search | Right page first | In top 3 | In top 5 | MRR@10 |
 | --- | --- | --- | --- | --- |
 | By meaning only | 70% | 83% | 90% | 0.79 |
 | By keyword only | 53% | 87% | 97% | 0.69 |
-| **Both, merged (used here)** | **77%** | **97%** | **97%** | **0.87** |
-
-MRR is the average of 1 divided by the position of the first right result, so 1.00 means always first.
+| Both, merged | 77% | 97% | 97% | 0.87 |
+<!-- search:end -->
 
 **Is the answer right?**
 
-| | Llama 3.2 3B | **Qwen3 4B (default)** |
-| --- | --- | --- |
-| Correct, new questions | 24 of 30 | **26 of 30** |
-| Correct, first set | 21 of 30 | **27 of 30** |
-| Cites a right page, new questions | 27 of 30 | **28 of 30** |
-| Says "not found" when there is no answer, new questions | 8 of 8 | **8 of 8** |
-| Typical time per new question, 4 CPU cores, no GPU | 15 s | **22 s** |
-| Download | 2.0 GB | 2.5 GB |
+<!-- answers:start -->
+| Model | Right answer | Right page cited | Says it is not in the file | Time |
+| --- | --- | --- | --- | --- |
+| Qwen3 4B (default) | 26 of 30 | 28 of 30 | 8 of 8 | 22 s |
+| Llama 3.2 3B | 24 of 30 | 27 of 30 | 8 of 8 | 15 s |
+<!-- answers:end -->
 
-On the first set the bigger model looked much better. On the new questions it was ahead by only two,
-which could be luck. It is still the default, because it also tends to say "not found" where the
-smaller one made something up. If speed matters more, use the smaller one:
-
-```bash
-ollama pull llama3.2:3b
-export ASKPDF_CHAT_MODEL=llama3.2:3b     # Windows PowerShell: $env:ASKPDF_CHAT_MODEL="llama3.2:3b"
-```
-
-> [!NOTE]
-> **The small print.** 30 questions is a small test, and results move by a question or two between
-> runs. Claude wrote the questions from pages it had read. An answer counts as correct if it contains
-> the expected words, so one right answer from Qwen3 that said "set it to none" instead of
-> `AllowOverride None` counts as wrong. The first set also led to a clearer prompt, the citation check
-> and two corrected page labels. Both models got all 16 questions on the three small sample files
-> right, but those are easy. Every answer is in [`eval/results`](eval/results); the Llama times for the
-> first set are too low there, because Ollama had cached the prompts. The models came from Docker Hub's
-> builds of the same versions, because ollama.com was not reachable from the test machine, so
-> `ollama pull` itself was not tested.
-
-<details>
-<summary><b>Run it yourself</b></summary>
-
-```bash
-python scripts/get_eval_corpus.py                   # 4 MB from archive.apache.org
-export ASKPDF_INDEX_DIR=.askpdf/httpd               # keep it apart from your own files
-askpdf index eval/corpus                            # 17 minutes on 4 CPU cores, other work included
-askpdf eval eval/httpd-holdout.jsonl                # retrieval only, a few seconds
-askpdf eval eval/httpd-holdout.jsonl --answers      # about 15 minutes on 4 CPU cores
-```
-
-To test your own files, write a question file in the same format. The format is explained at the
-top of [`askpdf/evaluate.py`](askpdf/evaluate.py).
-</details>
+A script writes these numbers, nobody types them. 30 questions are a small test, so two questions more or
+less can be luck. All tables and every wrong answer: [results](docs/results.md)
 
 ## ⚠️ Good to know
 
