@@ -20,7 +20,7 @@ flowchart TD
   E -- yes --> E2[ask only this file with --file,<br/>or use a word from the page]
   B -- yes --> F{Does the marked sentence<br/>say what the answer says?}
   F -- no --> F1[the model misread it,<br/>try a larger one]
-  F -- yes --> F2[the answer is right,<br/>and the file is wrong]
+  F -- yes --> F2[the answer matches the file,<br/>so check the file itself]
   classDef ask fill:#DBEAFE,stroke:#1D4ED8,color:#111827
   classDef act fill:#FEF3C7,stroke:#B45309,color:#111827
   classDef good fill:#DCFCE7,stroke:#15803D,color:#111827

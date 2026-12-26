@@ -47,20 +47,21 @@ can still change in the last moment.
 ## What happens to one file
 
 ```mermaid
-stateDiagram-v2
-  [*] --> New
-  New --> Copy: same content as another file
-  New --> Skipped: broken, locked or without text
-  New --> Indexed: every chunk embedded
-  Indexed --> Indexed: nothing changed, no work
-  Indexed --> New: content changed
-  Indexed --> [*]: file deleted
-  Copy --> New: the original is gone
-  note right of Indexed
-    The old version stays searchable
-    until the new one is complete
-  end note
+flowchart LR
+  N[New or changed] -->|same content as another file| C[Copy, left out]
+  N -->|broken, locked, no text| S[Skipped, with the reason]
+  N -->|every chunk embedded| I[Indexed]
+  I -->|content changed| N
+  I -->|file deleted| D[Forgotten]
+  classDef work fill:#DBEAFE,stroke:#1D4ED8,color:#111827
+  classDef out fill:#FEF3C7,stroke:#B45309,color:#111827
+  classDef good fill:#DCFCE7,stroke:#15803D,color:#111827
+  class N work
+  class C,S,D out
+  class I good
 ```
+
+The old version of a file stays searchable until the new one is complete.
 
 ## What is stored
 
