@@ -31,7 +31,10 @@ def main() -> None:
     joined = sum(len(re.findall("\ufb01le", text)) for text in raw)
     plain = sum(len(re.findall("file", text)) for text in raw)
     print(f'"file" is stored with a joined letter {joined} times, and spelled out {plain} times')
-    for label, pages in (("as stored", raw), ("spelled out", [t.translate(LIGATURES) for t in raw])):
+    for label, pages in (
+        ("as stored", raw),
+        ("spelled out", [t.translate(LIGATURES) for t in raw]),
+    ):
         db = sqlite3.connect(":memory:")
         db.execute(
             "CREATE VIRTUAL TABLE chunks USING fts5(page UNINDEXED, text, "
