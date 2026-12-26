@@ -81,17 +81,22 @@ askpdf index ~/Documents/manuals
 askpdf serve                       # http://127.0.0.1:8000
 ```
 
-## 🧰 What it does
+## 💬 Ask better
 
-| What | In practice |
+| I want to | Command |
 |---|---|
-| **Cites the page** | Every source is a file name and a page number. The web page shows the page itself next to the answer |
-| **Reads scans** | A page without a text layer goes through OCR on your computer |
-| **Searches two ways** | By meaning, for questions in your own words, and by keyword, for names and error codes |
-| **Can say no** | If the retrieved pages do not hold the answer, it is told to say so instead of guessing |
-| **Checks the citations** | If the model cites the wrong excerpt, the citation moves to the one whose words match. An answer without any source gets a warning |
-| **Updates quickly** | Indexing again skips unchanged files and forgets deleted ones |
-| **Measures itself** | `askpdf eval` scores it on questions with known answers |
+| ask only one file | `askpdf ask "How long is the warranty?" --file dishwasher` |
+| see what the model gets to read | `askpdf chunks "How long is the warranty?"` |
+| see which files are known | `askpdf files` |
+| use another model | `ASKPDF_CHAT_MODEL=llama3.2:3b askpdf ask "..."` |
+| measure my own files | `askpdf eval my-questions.jsonl`, the format is in [`evaluate.py`](askpdf/evaluate.py) |
+
+Running `askpdf index` again reads only what has changed. Copies are read once, deleted files are
+forgotten.
+
+| One file, in a narrow dark window | No answer in the files |
+|---|---|
+| ![A narrow window in dark colours: a question to one file, the answer and its source](docs/screenshots/one-file.png) | ![The page says: I could not find that in your files, and shows the closest pages](docs/screenshots/not-found.png) |
 
 ## 📊 By the numbers
 
