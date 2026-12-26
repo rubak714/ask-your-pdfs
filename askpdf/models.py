@@ -38,6 +38,12 @@ class OllamaModels:
             return ModelError("Cannot reach Ollama. Start the app, or run: ollama serve")
         return ModelError(f"Ollama failed: {error}")
 
+    def installed(self) -> list[str]:
+        try:
+            return [m.model for m in self.client.list().models]
+        except (ollama.ResponseError, ConnectionError) as error:
+            raise self._explain(error, "") from error
+
     def _embed(self, texts: list[str]) -> list[list[float]]:
         model = self.settings.embed_model
         try:

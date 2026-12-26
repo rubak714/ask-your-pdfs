@@ -18,6 +18,7 @@ class FakeModels:
         self.reply = "The answer. [1]"
         self.prompts = []
         self.embedded = 0
+        self.available = []
 
     def _vector(self, text):
         vector = [0.0] * 256
@@ -25,6 +26,9 @@ class FakeModels:
             vector[int(hashlib.md5(word.encode()).hexdigest(), 16) % 256] += 1
         norm = math.sqrt(sum(v * v for v in vector)) or 1
         return [v / norm for v in vector]
+
+    def installed(self):
+        return self.available
 
     def embed_documents(self, texts):
         self.embedded += len(texts)

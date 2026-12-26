@@ -26,6 +26,23 @@ def show_progress(name: str, done: int, total: int) -> None:
         print(f"reading  {name}: {done / total:4.0%}", end=end, file=sys.stderr, flush=True)
 
 
+def cmd_check(args, index, models) -> int:
+    installed = models.installed()
+    print("ok       Ollama is running")
+    missing = 0
+    for name in (index.settings.chat_model, index.settings.embed_model):
+        # Ollama adds ":latest" to a name without a tag.
+        if name in installed or f"{name}:latest" in installed:
+            print(f"ok       {name}")
+        else:
+            missing += 1
+            print(f"missing  {name}. Run: ollama pull {name}")
+    files = index.files()
+    pages = sum(f["pages"] for f in files)
+    print(f"index    {len(files)} files, {pages} pages in {index.settings.index_dir}")
+    return 1 if missing else 0
+
+
 def cmd_index(args, index, models) -> int:
     report = index.sync(Path(args.path), log=print, progress=show_progress)
     print(
@@ -95,6 +112,9 @@ def cmd_serve(args, index, models) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="askpdf", description="Ask questions about your PDFs.")
     commands = parser.add_subparsers(required=True, metavar="command")
+
+    p = commands.add_parser("check", help="check that Ollama and both models are ready")
+    p.set_defaults(run=cmd_check)
 
     p = commands.add_parser("index", help="index a PDF or a folder of PDFs")
     p.add_argument("path")
