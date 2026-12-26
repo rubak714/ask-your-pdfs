@@ -23,7 +23,8 @@ from .models import ModelError, OllamaModels
 
 Mode = Literal["hybrid", "vector", "keyword"]
 
-BATCH = 32
+BATCH = 32  # chunks per request to the embedding model
+STORE_BATCH = 1000  # Chroma refuses very large writes
 TOP_K = 5  # chunks handed to the chat model for each question
 RRF_K = 60  # the usual constant for reciprocal rank fusion
 CANDIDATES = 30  # how deep each ranking goes before merging
@@ -156,7 +157,6 @@ class Index:
 
     def add_file(self, path: Path, digest: str) -> tuple[int, int, int]:
         key = str(path)
-        self.remove_file(key)
         chunks: list[Chunk] = []
         pages = ocr_pages = 0
         prefix = hashlib.sha256(key.encode()).hexdigest()[:12]
@@ -169,12 +169,19 @@ class Index:
                 )
         if not chunks:
             raise ValueError("no text found")
+        # The slow part comes first. If it fails or is interrupted, the index has not changed yet.
+        embeddings = []
         for start in range(0, len(chunks), BATCH):
-            batch = chunks[start : start + BATCH]
+            embeddings += self.models.embed_documents(
+                [c.text for c in chunks[start : start + BATCH]]
+            )
+        self.remove_file(key)
+        for start in range(0, len(chunks), STORE_BATCH):
+            batch = slice(start, start + STORE_BATCH)
             self.vectors.add(
-                ids=[c.id for c in batch],
-                embeddings=self.models.embed_documents([c.text for c in batch]),
-                metadatas=[{"path": c.path} for c in batch],
+                ids=[c.id for c in chunks[batch]],
+                embeddings=embeddings[batch],
+                metadatas=[{"path": key} for _ in chunks[batch]],
             )
         # The file row is written last, so an interrupted run indexes the file again next time.
         with self._db() as db:

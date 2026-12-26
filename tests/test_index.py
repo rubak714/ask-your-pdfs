@@ -73,3 +73,33 @@ def test_blank_pages_are_counted(index, tmp_path):
     index.sync(write_pdf(tmp_path / "a.pdf", pages))
     assert index.files()[0]["pages"] == 3
     assert index.search("oil engines")[0].page == 3
+
+
+def test_an_interrupted_run_leaves_no_half_file(index, models, folder, monkeypatch):
+    monkeypatch.setattr("askpdf.index.BATCH", 2)
+    real, calls = models.embed_documents, []
+
+    def interrupted(texts):
+        calls.append(texts)
+        if len(calls) > 2:
+            raise KeyboardInterrupt
+        return real(texts)
+
+    monkeypatch.setattr(models, "embed_documents", interrupted)
+    with pytest.raises(KeyboardInterrupt):
+        index.sync(folder / "employee-handbook.pdf")
+    assert index.vectors.count() == 0
+
+
+def test_a_failed_update_keeps_the_old_version(index, models, folder, monkeypatch):
+    index.sync(folder)
+    manual = folder / "dishwasher-manual.pdf"
+    write_pdf(manual, ["A completely new version of the manual."])
+
+    def fail(texts):
+        raise ModelError("down")
+
+    monkeypatch.setattr(models, "embed_documents", fail)
+    with pytest.raises(ModelError):
+        index.sync(folder)
+    assert index.search("E24 water does not drain")[0].name == "dishwasher-manual.pdf"
