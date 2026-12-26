@@ -34,6 +34,20 @@ keep everything on this computer.
 
 **Not a goal:** summaries of whole books, editing PDFs, or a server for a whole company.
 
+## 🧩 How it works
+
+![Block diagram: files are read once and stored by meaning and by keyword, a question is searched both ways, a local model answers from five excerpts, and the source is checked and marked](docs/diagrams/how-it-works.svg)
+
+| Part | Job |
+|---|---|
+| Reader | takes the text of each page, and uses OCR where a page is only a picture |
+| Two searches | one by meaning, one by keyword, merged into one ranking |
+| Local model | answers from the best five excerpts, or says that the answer is not there |
+| Citation check | compares every source with the claim, and moves it if another page fits better |
+| Marker | finds the sentence that proves the answer, and paints it yellow on the page |
+
+The way of one question, step by step, and what is stored: [architecture](docs/ARCHITECTURE.md)
+
 ## 🚀 Quick start
 
 You need Python 3.11 or newer, [Ollama](https://ollama.com/download), and about 4 GB of free disk space.
@@ -143,33 +157,6 @@ askpdf eval eval/httpd-holdout.jsonl --answers      # about 15 minutes on 4 CPU 
 To test your own files, write a question file in the same format. The format is explained at the
 top of [`askpdf/evaluate.py`](askpdf/evaluate.py).
 </details>
-
-## 🗺️ How it works
-
-```mermaid
-flowchart LR
-    P[PDF pages] --> T[Text, or OCR for scans] --> C[Chunks, never across pages]
-    C --> V[(Chroma: meaning)]
-    C --> K[(SQLite: keywords)]
-    Q[Question] --> V & K
-    V & K --> M[Merge both rankings] --> L[Chat model reads the top 5] --> A[Answer with checked citations]
-```
-
-- **A chunk never crosses a page**, so each one has exactly one page to cite. The price: a sentence
-  that runs over a page break is cut in two.
-- **The two rankings are merged by position** (reciprocal rank fusion), because a vector distance
-  and a keyword score cannot be compared directly.
-- **Ligatures are spelled out.** The Apache manual stores "file" with a single "ﬁ" character, so a
-  keyword search for "file" would have missed it.
-
-**When an answer looks wrong,** look at what was retrieved before blaming the model:
-
-```bash
-askpdf chunks "your question"
-```
-
-If the right page is not in the list, the search failed. If it is there, the model misread it, and a
-larger one may help: `ASKPDF_CHAT_MODEL=<model> askpdf ask "..."`.
 
 ## ⚠️ Good to know
 
