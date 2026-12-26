@@ -221,6 +221,16 @@ The page is reachable only from the same computer, a remote Ollama and cloud mod
 page never learns where a file is stored. The index in `.askpdf` is **not** encrypted: treat it like the
 files. More: [security notes](SECURITY.md)
 
+## 🏭 What it has to do with real work
+
+| In this project | In a company |
+|---|---|
+| Ask manuals and see the page | internal search and support assistants |
+| Questions with known answers, some kept in a drawer | testing a language model before it is released |
+| Citation check, and the right to say no | reducing invented answers |
+| Refusing remote servers | data protection by design |
+| Embed first, write last | updates that can be interrupted |
+
 ## ⚠️ Good to know
 
 - Small models make mistakes. The page is shown so that you can check.
