@@ -115,8 +115,8 @@ def build_parser() -> argparse.ArgumentParser:
 def main() -> int:
     args = build_parser().parse_args()
     settings = Settings()
-    models = OllamaModels(settings)
     try:
+        models = OllamaModels(settings)
         return args.run(args, Index(settings, models), models)
     except (ModelError, IndexNotReady, FileNotFoundError, ValueError) as error:
         print(f"askpdf: {error}", file=sys.stderr)

@@ -6,6 +6,7 @@ import ollama
 
 from .config import Settings
 
+THIS_COMPUTER = {"127.0.0.1", "localhost", "::1", "0.0.0.0"}
 NUM_CTX = 4096  # room for five chunks, the instructions and the answer
 
 
@@ -17,6 +18,9 @@ class OllamaModels:
     def __init__(self, settings: Settings):
         self.settings = settings
         self.client = ollama.Client()  # honours OLLAMA_HOST
+        host = self.client._client.base_url.host
+        if host not in THIS_COMPUTER:
+            raise ModelError(f"OLLAMA_HOST is '{host}'. Your files would go to another computer.")
         # nomic-embed-text is trained with a task prefix and retrieves worse without it.
         nomic = "nomic-embed" in settings.embed_model
         self.document_prefix = "search_document: " if nomic else ""
