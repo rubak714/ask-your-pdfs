@@ -40,7 +40,7 @@
   <h1>Ask your PDFs</h1>
   <div class="muted" id="files">Loading files…</div>
   <form id="form">
-    <input id="question" aria-label="Question" placeholder="Ask about your files" maxlength="2000" required autofocus>
+    <input id="question" aria-label="Question" placeholder="Ask about your files" maxlength="2000" required>
     <button id="send">Ask</button>
   </form>
   <div class="muted" id="status" role="status"></div>
@@ -55,58 +55,98 @@
 </main>
 <script>
 const $ = id => document.getElementById(id);
+const make = (tag, props) => Object.assign(document.createElement(tag), props);
 let sources = [];
+let passages = {};  // per cited source: the sentence that supports the answer
 
 function show(number) {
   const source = sources.find(s => s.number === number);
   document.querySelectorAll('.source').forEach(b => b.setAttribute('aria-pressed', b.dataset.number == number));
-  $('image').src = `/api/files/${source.file}/pages/${source.page}`;
+  const passage = encodeURIComponent(passages[number] || '');
+  $('image').src = `/api/files/${source.file}/pages/${source.page}?passage=${passage}`;
   $('image').alt = $('caption').textContent = `${source.name}, ${source.place}`;
   $('viewer').hidden = false;
 }
 
 // Text from the model and the PDFs is only ever set with textContent, never as HTML.
-function render(result) {
-  sources = result.sources;
-  $('answer').replaceChildren(...result.text.split(/(\[\d+(?:, \d+)*\])/).flatMap(part => {
+function renderAnswer(text) {
+  $('answer').replaceChildren(...text.split(/(\[\d+(?:, \d+)*\])/).flatMap(part => {
     if (!/^\[\d/.test(part)) return [part];
     return part.match(/\d+/g).map(n => {
-      const button = Object.assign(document.createElement('button'), { className: 'cite', textContent: n });
+      const button = make('button', { className: 'cite', textContent: n });
       button.setAttribute('aria-label', `Show source ${n}`);
       button.onclick = () => show(+n);
       return button;
     });
   }));
-  const cited = sources.filter(s => s.cited);
-  const list = cited.length ? cited : sources;
-  $('sources-title').textContent = cited.length ? 'Sources'
-    : result.found ? 'No source was cited. Check these pages yourself' : 'Closest pages';
+}
+
+function renderSources(title, list) {
+  $('sources-title').textContent = title;
   $('sources').replaceChildren(...list.map(s => {
-    const button = Object.assign(document.createElement('button'), { className: 'source' });
+    const button = make('button', { className: 'source' });
     button.dataset.number = s.number;
-    const title = Object.assign(document.createElement('strong'), { textContent: `[${s.number}] ${s.name}, ${s.place}` });
-    button.append(title, Object.assign(document.createElement('span'), { textContent: s.text }));
+    button.append(
+      make('strong', { textContent: `[${s.number}] ${s.name}, ${s.place}` }),
+      make('span', { textContent: passages[s.number] || s.text }));
     button.onclick = () => show(s.number);
     return button;
   }));
-  $('result').hidden = false;
+}
+
+function finish(result) {
+  passages = result.passages;
+  renderAnswer(result.text);
+  const cited = sources.filter(s => s.number in passages);
+  const title = cited.length ? 'Sources'
+    : result.found ? 'No source was cited. Check these pages yourself' : 'Closest pages';
+  const list = cited.length ? cited : sources;
+  renderSources(title, list);
   if (list.length) show(list[0].number);
+}
+
+// The server sends one JSON object per line while the model is writing.
+async function* lines(response) {
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  let rest = '';
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) return;
+    const parts = (rest + value).split('\n');
+    rest = parts.pop();
+    for (const part of parts) yield JSON.parse(part);
+  }
 }
 
 $('form').onsubmit = async event => {
   event.preventDefault();
+  const started = performance.now();
   $('send').disabled = true;
-  $('result').hidden = true;
-  $('status').textContent = 'Reading your files…';
+  $('result').hidden = $('viewer').hidden = true;
+  $('status').textContent = 'Searching your files…';
+  passages = {};
   try {
     const response = await fetch('/api/ask', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ question: $('question').value }),
     });
-    const body = await response.json();
-    if (!response.ok) throw new Error(typeof body.detail === 'string' ? body.detail : 'The question could not be sent.');
-    render(body);
-    $('status').textContent = '';
+    if (!response.ok) {
+      const { detail } = await response.json();
+      throw new Error(typeof detail === 'string' ? detail : 'The question could not be sent.');
+    }
+    for await (const step of lines(response)) {
+      if (step.error) throw new Error(step.error);
+      if (step.sources) {
+        sources = step.sources;
+        $('answer').textContent = '';
+        renderSources('Reading these pages', sources);
+        $('result').hidden = false;
+        $('status').textContent = 'Reading the best pages…';
+      }
+      if (step.draft) renderAnswer(step.draft);
+      if (step.result) finish(step.result);
+    }
+    $('status').textContent = `Answered in ${Math.round((performance.now() - started) / 1000)} s`;
   } catch (error) {
     $('status').textContent = error.message;
   } finally {

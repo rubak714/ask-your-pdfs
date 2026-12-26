@@ -6,6 +6,7 @@ from fastapi.testclient import TestClient
 from askpdf.answer import ask, ask_in_steps, parse_reply, passage
 from askpdf.evaluate import RetrievalScore, contains_expected, load_questions, score_retrieval
 from askpdf.index import Chunk
+from askpdf.models import ModelError
 from askpdf.web import create_app
 
 CHUNKS = [Chunk(str(n), "/a.pdf", "a.pdf", n, f"text {n}") for n in (1, 2, 3)]
@@ -81,13 +82,43 @@ def client(index, models, folder):
     return TestClient(create_app(index, models), base_url="http://127.0.0.1")
 
 
+def stream(client, **body):
+    return [json.loads(line) for line in client.post("/api/ask", json=body).text.splitlines()]
+
+
+def test_web_hides_the_code_word_for_no_answer(client, models):
+    models.reply = "NOT_FOUND"
+    steps = stream(client, question="Who won the cup?")
+    assert [list(s) for s in steps] == [["sources"], ["result"]]
+    assert steps[-1]["result"]["found"] is False
+
+
+def test_web_reports_an_error_that_happens_while_writing(client, models, monkeypatch):
+    def broken(system, user):
+        yield "The "
+        raise ModelError("Ollama stopped")
+
+    monkeypatch.setattr(models, "chat", broken)
+    assert stream(client, question="What does E24 mean?")[-1] == {"error": "Ollama stopped"}
+
+
+def test_web_can_ask_one_file(client):
+    names = [f["name"] for f in client.get("/api/files").json()]
+    steps = stream(client, question="days of leave", file=names.index("dishwasher-manual.pdf"))
+    assert {s["name"] for s in steps[0]["sources"]} == {"dishwasher-manual.pdf"}
+
+
 def test_web_answer_and_page_image(client):
     assert "Ask your PDFs" in client.get("/").text
-    body = client.post("/api/ask", json={"question": "What does E24 mean?"}).json()
-    source = body["sources"][0]
-    assert source["cited"] and source["page"] == 4
+    steps = stream(client, question="What does E24 mean?")
+    source = steps[0]["sources"][0]
+    assert source["page"] == 4
     assert "path" not in source
-    image = client.get(f"/api/files/{source['file']}/pages/{source['page']}")
+    assert steps[1] == {"draft": "T"}
+    assert steps[-1]["result"]["text"] == "The answer. [1]"
+    passage = steps[-1]["result"]["passages"]["1"]
+    url = f"/api/files/{source['file']}/pages/{source['page']}"
+    image = client.get(url, params={"passage": passage})
     assert image.content.startswith(b"\x89PNG")
 
 
@@ -95,6 +126,7 @@ def test_web_rejects_bad_input(client):
     assert client.post("/api/ask", json={"question": ""}).status_code == 422
     assert client.get("/api/files/0/pages/999").status_code == 404
     assert client.get("/api/files/99/pages/1").status_code == 404
+    assert client.post("/api/ask", json={"question": "Hi", "file": 99}).status_code == 404
     assert client.get("/api/files", headers={"host": "evil.example"}).status_code == 400
 
 
