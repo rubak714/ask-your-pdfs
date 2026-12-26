@@ -44,3 +44,10 @@ def test_asking_before_indexing_says_what_to_do(run):
 def test_a_wrong_path_is_one_line_and_not_a_traceback(run, tmp_path):
     code, _, err = run("index", tmp_path / "missing")
     assert code == 1 and err.startswith("askpdf: No such file") and err.count("\n") == 1
+
+
+def test_files_lists_what_is_indexed(run, folder):
+    assert "Nothing is indexed" in run("files")[1]
+    run("index", folder)
+    out = run("files")[1]
+    assert "employee-handbook.pdf" in out and "dishwasher-manual.pdf" in out

@@ -35,6 +35,17 @@ def cmd_index(args, index, models) -> int:
     return 1 if report.failed else 0
 
 
+def cmd_files(args, index, models) -> int:
+    files = index.files()
+    if not files:
+        print("Nothing is indexed yet. Run: askpdf index path/to/your/pdfs")
+        return 0
+    print("pages  by OCR  chunks  file")
+    for f in files:
+        print(f"{f['pages']:5}  {f['ocr_pages']:6}  {f['chunks']:6}  {f['name']}")
+    return 0
+
+
 def cmd_ask(args, index, models) -> int:
     answer = ask(index, models, args.question, index.find_file(args.file) if args.file else None)
     print(answer.text)
@@ -88,6 +99,9 @@ def build_parser() -> argparse.ArgumentParser:
     p = commands.add_parser("index", help="index a PDF or a folder of PDFs")
     p.add_argument("path")
     p.set_defaults(run=cmd_index)
+
+    p = commands.add_parser("files", help="list the indexed files")
+    p.set_defaults(run=cmd_files)
 
     p = commands.add_parser("ask", help="answer a question and show the pages it came from")
     p.add_argument("question")
