@@ -167,6 +167,18 @@ export ASKPDF_INDEX_DIR=.askpdf-german        # keeps the other index
 askpdf index ~/Documents
 ```
 
+## 🧪 Tests
+
+| Level | What it checks | Command |
+|---|---|---|
+| Automatic | citations, OCR, marked passages, copies, interrupted runs, commands, web page, links in the documents | `pytest` |
+| Style | formatting and common mistakes | `ruff check . && ruff format --check .` |
+| Exam | search and answers on 68 questions about a real manual | `askpdf eval eval/httpd-holdout.jsonl --answers` |
+| Attack | hidden orders in a PDF | `python scripts/try_injections.py` |
+
+GitHub runs the first two on Linux and Windows on every push. They use a stand-in for Ollama, so they need
+no models. How to repeat the exam: [test results](docs/TEST_RESULTS.md)
+
 ## ⚠️ Good to know
 
 - Small models make mistakes. The page is shown so that you can check.
@@ -191,16 +203,6 @@ askpdf index ~/Documents
 
 The general part of `CLAUDE.md` comes from
 [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (MIT).
-
-## ✅ Tests
-
-```bash
-pip install -e ".[dev]"
-ruff check . && ruff format --check . && pytest
-```
-
-The tests use a stand-in for Ollama, so they need no models. The sample PDFs are fictional and come
-from [`scripts/make_samples.py`](scripts/make_samples.py).
 
 ## License
 
