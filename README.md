@@ -191,6 +191,17 @@ The path to this project, with its wrong turns. The [whole page](docs/FOOTPRINTS
 | 💬 **Claude Suggested. Rubaiya Questioned** | Four moments that changed the direction |
 | 🏢 **If This Were My Company's Archive** | Six steps before this could be trusted, in order |
 
+## 🧠 Decisions and their price
+
+| Decision | Why | The price |
+|---|---|---|
+| [Everything on one computer](docs/adr/0001-run-on-this-computer.md) | private files stay private, and the program checks it | about 20 seconds per answer, and more mistakes than a big model |
+| [A chunk has exactly one page](docs/adr/0002-a-chunk-has-one-page.md) | the page number is the promise | a sentence over a page break is cut |
+| [Two searches, merged](docs/adr/0003-search-two-ways.md) | they fail in different places | the text is stored twice |
+| [Check every citation](docs/adr/0004-check-every-citation.md) | small models mix up numbers | it counts words, it does not understand them |
+| [Change the index last](docs/adr/0005-embed-first-write-last.md) | an interrupted run must not lose a file | the file starts again from its beginning |
+| [No framework](docs/adr/0006-no-framework.md) | every step can be read and tested | new file types are written by hand |
+
 ## ⚠️ Good to know
 
 - Small models make mistakes. The page is shown so that you can check.
