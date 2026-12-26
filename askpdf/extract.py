@@ -12,7 +12,7 @@ MIN_TEXT_CHARS = 20
 OCR_SCALE = 200 / 72  # render at 200 dpi
 
 # Many PDFs store "file" as "\ufb01le". Left alone, a keyword search for "file" misses it.
-_LIGATURES = str.maketrans(
+LIGATURES = str.maketrans(
     {"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi", "\ufb04": "ffl", "\x00": ""}
 )
 
@@ -45,12 +45,21 @@ def render_page(path: Path, number: int, scale: float):
         pdf.close()
 
 
-def ocr_page(path: Path, number: int) -> str:
+def ocr_lines(path: Path, number: int) -> list[tuple[str, tuple[float, float, float, float]]]:
+    """The lines OCR finds on a page, each with its box (left, top, right, bottom) in pixels."""
     import numpy as np
 
     rgb = np.asarray(render_page(path, number, OCR_SCALE))
     result = _ocr_engine()(rgb[:, :, ::-1])  # the engine expects BGR
-    return "\n".join(result.txts or ())
+    if not result.txts:
+        return []
+    corners = [np.asarray(box) for box in result.boxes]
+    boxes = [(*c.min(axis=0).tolist(), *c.max(axis=0).tolist()) for c in corners]
+    return list(zip(result.txts, boxes, strict=True))
+
+
+def ocr_page(path: Path, number: int) -> str:
+    return "\n".join(text for text, _ in ocr_lines(path, number))
 
 
 def read_pages(path: Path) -> Iterator[Page]:
@@ -65,7 +74,7 @@ def read_pages(path: Path) -> Iterator[Page]:
     for number, page in enumerate(reader.pages, start=1):
         label = labels[number - 1] if number <= len(labels) else ""
         label = "" if label == str(number) else label
-        text = (page.extract_text() or "").translate(_LIGATURES).strip()
+        text = (page.extract_text() or "").translate(LIGATURES).strip()
         if len("".join(text.split())) >= MIN_TEXT_CHARS:
             yield Page(number, text, label=label)
         else:
