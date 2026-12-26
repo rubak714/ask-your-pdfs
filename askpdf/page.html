@@ -61,7 +61,7 @@ function show(number) {
   const source = sources.find(s => s.number === number);
   document.querySelectorAll('.source').forEach(b => b.setAttribute('aria-pressed', b.dataset.number == number));
   $('image').src = `/api/files/${source.file}/pages/${source.page}`;
-  $('image').alt = $('caption').textContent = `${source.name}, page ${source.page}`;
+  $('image').alt = $('caption').textContent = `${source.name}, ${source.place}`;
   $('viewer').hidden = false;
 }
 
@@ -84,7 +84,7 @@ function render(result) {
   $('sources').replaceChildren(...list.map(s => {
     const button = Object.assign(document.createElement('button'), { className: 'source' });
     button.dataset.number = s.number;
-    const title = Object.assign(document.createElement('strong'), { textContent: `[${s.number}] ${s.name}, page ${s.page}` });
+    const title = Object.assign(document.createElement('strong'), { textContent: `[${s.number}] ${s.name}, ${s.place}` });
     button.append(title, Object.assign(document.createElement('span'), { textContent: s.text }));
     button.onclick = () => show(s.number);
     return button;

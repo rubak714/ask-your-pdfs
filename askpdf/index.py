@@ -43,7 +43,7 @@ CREATE TABLE IF NOT EXISTS files (
 );
 CREATE TABLE IF NOT EXISTS chunks (
     id TEXT PRIMARY KEY, path TEXT NOT NULL, name TEXT NOT NULL,
-    page INTEGER NOT NULL, text TEXT NOT NULL
+    page INTEGER NOT NULL, text TEXT NOT NULL, label TEXT NOT NULL DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS chunks_path ON chunks (path);
 CREATE VIRTUAL TABLE IF NOT EXISTS chunks_fts USING fts5(
@@ -70,6 +70,13 @@ class Chunk:
     name: str
     page: int
     text: str
+    label: str = ""
+
+    @property
+    def place(self) -> str:
+        """Where to look: PDF viewers count from the first sheet, books often do not."""
+        printed = f" (printed as {self.label})" if self.label else ""
+        return f"page {self.page}{printed}"
 
 
 @dataclass
@@ -123,6 +130,9 @@ class Index:
         )
         with self._db() as db:
             db.executescript(_SCHEMA)
+            if "label" not in [row["name"] for row in db.execute("PRAGMA table_info(chunks)")]:
+                # An index from before printed page numbers were stored.
+                db.execute("ALTER TABLE chunks ADD COLUMN label TEXT NOT NULL DEFAULT ''")
 
     @contextmanager
     def _db(self) -> Iterator[sqlite3.Connection]:
@@ -184,7 +194,9 @@ class Index:
             ocr_pages += page.ocr
             for n, text in enumerate(split_text(page.text)):
                 chunks.append(
-                    Chunk(f"{prefix}-{page.number}-{n}", key, path.name, page.number, text)
+                    Chunk(
+                        f"{prefix}-{page.number}-{n}", key, path.name, page.number, text, page.label
+                    )
                 )
         if not chunks:
             raise ValueError("no text found")
@@ -206,8 +218,8 @@ class Index:
         # The file row is written last, so an interrupted run indexes the file again next time.
         with self._db() as db:
             db.executemany(
-                "INSERT INTO chunks VALUES (?, ?, ?, ?, ?)",
-                [(c.id, c.path, c.name, c.page, c.text) for c in chunks],
+                "INSERT INTO chunks VALUES (?, ?, ?, ?, ?, ?)",
+                [(c.id, c.path, c.name, c.page, c.text, c.label) for c in chunks],
             )
             db.executemany("INSERT INTO chunks_fts VALUES (?, ?)", [(c.id, c.text) for c in chunks])
             db.execute(

@@ -22,6 +22,7 @@ class Page:
     number: int  # 1-based position in the file, as PDF viewers count
     text: str
     ocr: bool = False
+    label: str = ""  # the number printed on the page, if the PDF names one that differs
 
 
 @cache
@@ -57,10 +58,16 @@ def read_pages(path: Path) -> Iterator[Page]:
     reader = PdfReader(path)
     if reader.is_encrypted and not reader.decrypt(""):
         raise ValueError("the file is password protected")
+    try:
+        labels = reader.page_labels
+    except Exception:  # a damaged numbering is no reason to lose the whole file
+        labels = []
     for number, page in enumerate(reader.pages, start=1):
+        label = labels[number - 1] if number <= len(labels) else ""
+        label = "" if label == str(number) else label
         text = (page.extract_text() or "").translate(_LIGATURES).strip()
         if len("".join(text.split())) >= MIN_TEXT_CHARS:
-            yield Page(number, text)
+            yield Page(number, text, label=label)
         else:
             scanned = ocr_page(path, number).strip()
-            yield Page(number, scanned, ocr=bool(scanned))
+            yield Page(number, scanned, ocr=bool(scanned), label=label)

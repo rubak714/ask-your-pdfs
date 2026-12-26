@@ -42,7 +42,7 @@ def cmd_ask(args, index, models) -> int:
         print("\nSources")
         for chunk in answer.cited:
             number = answer.retrieved.index(chunk) + 1
-            print(f"  [{number}] {chunk.name}, page {chunk.page}")
+            print(f"  [{number}] {chunk.name}, {chunk.place}")
     elif answer.found:
         print("\nWarning: the model cited no source, so check this answer yourself.")
     return 0
@@ -50,7 +50,7 @@ def cmd_ask(args, index, models) -> int:
 
 def cmd_chunks(args, index, models) -> int:
     for number, chunk in enumerate(index.search(args.question, k=args.k, mode=args.mode), start=1):
-        print(f"[{number}] {chunk.name}, page {chunk.page}\n{chunk.text}\n")
+        print(f"[{number}] {chunk.name}, {chunk.place}\n{chunk.text}\n")
     return 0
 
 

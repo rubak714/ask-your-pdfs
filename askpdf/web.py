@@ -51,6 +51,7 @@ def create_app(index: Index, models: OllamaModels) -> FastAPI:
                     "file": order[c.path],
                     "name": c.name,
                     "page": c.page,
+                    "place": c.place,
                     "text": c.text,
                     "cited": c in result.cited,
                 }

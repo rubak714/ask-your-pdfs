@@ -145,3 +145,26 @@ def test_an_unclear_file_name_lists_the_choices(index, folder):
     for name in ("pdf", "tax"):
         with pytest.raises(ValueError, match="dishwasher-manual.pdf, employee-handbook.pdf"):
             index.find_file(name)
+
+
+def test_the_printed_page_number_is_shown_when_it_differs(index, tmp_path):
+    from pypdf import PdfWriter
+    from pypdf.constants import PageLabelStyle
+
+    source = write_pdf(
+        tmp_path / "a.pdf",
+        ["A foreword about the history of bridges.", "The first chapter is about steel cables."],
+    )
+    writer = PdfWriter(clone_from=source)
+    writer.set_page_label(0, 0, style=PageLabelStyle.LOWERCASE_ROMAN)
+    writer.set_page_label(1, 1, style=PageLabelStyle.DECIMAL)
+    writer.write(source)
+    index.sync(source)
+    assert index.search("steel cables")[0].place == "page 2 (printed as 1)"
+
+
+def test_an_older_index_still_opens(index, models, settings, folder):
+    index.sync(folder)
+    with index._db() as db:
+        db.execute("ALTER TABLE chunks DROP COLUMN label")
+    assert Index(settings, models).search("E24 drain")[0].place == "page 4"
