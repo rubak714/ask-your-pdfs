@@ -179,6 +179,18 @@ askpdf index ~/Documents
 GitHub runs the first two on Linux and Windows on every push. They use a stand-in for Ollama, so they need
 no models. How to repeat the exam: [test results](docs/TEST_RESULTS.md)
 
+## 👣 Rubaiya's Engineering Footprints
+
+The path to this project, with its wrong turns. The [whole page](docs/FOOTPRINTS.md) takes five minutes.
+
+| | |
+|---|---|
+| 🌱 **Curiosity Before Code** | 2,810 times "ﬁle" with a joined letter. Does it ruin the search? [Hardly.](docs/FOOTPRINTS.md#-curiosity-before-code) |
+| 🏛️ **The Failure Museum** | Five defects that all looked fine, from the confident finger to the twins |
+| 🌩️ **What If Everything Breaks?** | Ollama stops in the middle of a file, and the old version still answers |
+| 💬 **Claude Suggested. Rubaiya Questioned** | Four moments that changed the direction |
+| 🏢 **If This Were My Company's Archive** | Six steps before this could be trusted, in order |
+
 ## ⚠️ Good to know
 
 - Small models make mistakes. The page is shown so that you can check.
