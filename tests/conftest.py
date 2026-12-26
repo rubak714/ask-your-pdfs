@@ -61,3 +61,16 @@ def folder(tmp_path):
     for name in ("employee-handbook.pdf", "dishwasher-manual.pdf"):
         (target / name).write_bytes((SAMPLES / name).read_bytes())
     return target
+
+
+def write_pdf(path, pages):
+    """A small PDF with one string per page. An empty string makes a blank page."""
+    from reportlab.pdfgen import canvas
+
+    pdf = canvas.Canvas(str(path), invariant=1)
+    for text in pages:
+        for n, line in enumerate(text.splitlines()):
+            pdf.drawString(72, 760 - 18 * n, line)
+        pdf.showPage()
+    pdf.save()
+    return path
