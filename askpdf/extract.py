@@ -53,6 +53,7 @@ def ocr_page(path: Path, number: int) -> str:
 
 
 def read_pages(path: Path) -> Iterator[Page]:
+    """Every page in order. A blank page has empty text, so that the page count stays right."""
     reader = PdfReader(path)
     if reader.is_encrypted and not reader.decrypt(""):
         raise ValueError("the file is password protected")
@@ -60,5 +61,6 @@ def read_pages(path: Path) -> Iterator[Page]:
         text = (page.extract_text() or "").translate(_LIGATURES).strip()
         if len("".join(text.split())) >= MIN_TEXT_CHARS:
             yield Page(number, text)
-        elif scanned := ocr_page(path, number).strip():
-            yield Page(number, scanned, ocr=True)
+        else:
+            scanned = ocr_page(path, number).strip()
+            yield Page(number, scanned, ocr=bool(scanned))

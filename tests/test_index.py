@@ -1,4 +1,5 @@
 import pytest
+from conftest import write_pdf
 
 from askpdf.config import Settings
 from askpdf.index import Index, IndexNotReady
@@ -65,3 +66,10 @@ def test_changing_the_embedding_model_is_refused(index, models, folder, settings
 def test_punctuation_only_question_does_not_crash(index, folder):
     index.sync(folder)
     assert index.search("???")
+
+
+def test_blank_pages_are_counted(index, tmp_path):
+    pages = ["The first page is about apples and pears.", "", "The last page is about oil engines."]
+    index.sync(write_pdf(tmp_path / "a.pdf", pages))
+    assert index.files()[0]["pages"] == 3
+    assert index.search("oil engines")[0].page == 3
