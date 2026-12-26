@@ -215,6 +215,12 @@ These are real defects that were found and fixed in this project:
 | A copied PDF took two of the five places | a folder with a copy | copies are found by their content |
 | One setting could send the text to another computer | reading the privacy promise again | such a setting is refused |
 
+## 🔒 Security
+
+The page is reachable only from the same computer, a remote Ollama and cloud models are refused, and the
+page never learns where a file is stored. The index in `.askpdf` is **not** encrypted: treat it like the
+files. More: [security notes](SECURITY.md)
+
 ## ⚠️ Good to know
 
 - Small models make mistakes. The page is shown so that you can check.
