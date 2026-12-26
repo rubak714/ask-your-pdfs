@@ -5,8 +5,8 @@
 **Decision:** both. Chroma ranks by meaning, SQLite ranks by words, and the two rankings are merged by
 position only (reciprocal rank fusion).
 
-**Why:** they fail in different places. "How long may I stay away without a doctor?" shares no word with
-"a certificate is needed from day four". And "E24" has no meaning, it is only a name. On the
+**Why:** they fail in different places. "How much holiday do I get?" shares no word with
+"employees receive 29 days of paid leave". And "E24" has no meaning, it is only a name. On the
 [new questions](../results.md) the merged ranking put the right page first in 77% of the cases, meaning
 alone in 70% and keywords alone in 53%.
 
