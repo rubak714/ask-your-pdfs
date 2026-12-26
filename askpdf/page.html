@@ -21,8 +21,14 @@
   #tiles div:nth-child(1) { --tile:#0f766e; } #tiles div:nth-child(2) { --tile:#2563eb; }
   #tiles div:nth-child(3) { --tile:#d97706; } #tiles div:nth-child(4) { --tile:#7c3aed; }
   #tiles dt { color:var(--muted); font-size:.82rem; } #tiles dd { margin:0; font-size:1.5rem; font-weight:700; }
-  form { display:flex; gap:8px; margin:20px 0; }
-  input { flex:1; min-width:0; font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:11px 14px; }
+  #scope { border:0; padding:0; margin:18px 0 0; max-height:7.5rem; overflow:auto; }
+  #scope label { display:inline-block; margin:6px 6px 0 0; }
+  #scope input { position:absolute; opacity:0; width:auto; }
+  #scope span { display:block; border:1px solid var(--line); background:var(--card); border-radius:99px; padding:4px 14px; font-size:.88rem; cursor:pointer; }
+  #scope input:checked + span { background:var(--accent); color:var(--on); border-color:var(--accent); }
+  #scope input:focus-visible + span { outline:2px solid var(--accent); outline-offset:2px; }
+  form { display:flex; gap:8px; margin:12px 0 20px; }
+  #question { flex:1; min-width:0; font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:11px 14px; }
   button { font:inherit; cursor:pointer; }
   form button { background:var(--accent); color:var(--on); border:0; border-radius:8px; padding:0 22px; font-weight:600; }
   form button:disabled { opacity:.55; cursor:wait; }
@@ -46,6 +52,7 @@
   <h1>Ask your PDFs</h1>
   <div class="muted" id="files">Loading files…</div>
   <dl id="tiles"></dl>
+  <fieldset id="scope" hidden><legend class="muted">Search in</legend></fieldset>
   <form id="form">
     <input id="question" aria-label="Question" placeholder="Ask about your files" maxlength="2000" required>
     <button id="send">Ask</button>
@@ -65,6 +72,11 @@ const $ = id => document.getElementById(id);
 const make = (tag, props) => Object.assign(document.createElement(tag), props);
 let sources = [];
 let passages = {};  // per cited source: the sentence that supports the answer
+
+function scope() {
+  const chosen = document.querySelector('#scope input:checked');
+  return chosen && chosen.value >= 0 ? +chosen.value : null;
+}
 
 function show(number) {
   const source = sources.find(s => s.number === number);
@@ -135,7 +147,7 @@ $('form').onsubmit = async event => {
   try {
     const response = await fetch('/api/ask', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question: $('question').value }),
+      body: JSON.stringify({ question: $('question').value, file: scope() }),
     });
     if (!response.ok) {
       const { detail } = await response.json();
@@ -165,6 +177,14 @@ fetch('/api/files').then(r => r.json()).then(files => {
   $('files').textContent = files.length
     ? 'Everything stays on this computer.'
     : 'Nothing is indexed yet. Run: askpdf index path/to/your/pdfs';
+  const scopes = ['All files', ...files.map(f => f.name)].map((name, n) => {
+    const label = make('label', {});
+    label.append(make('input', { type: 'radio', name: 'scope', value: n - 1, checked: n === 0 }),
+      make('span', { textContent: name }));
+    return label;
+  });
+  $('scope').append(...scopes);
+  $('scope').hidden = files.length < 2;
   const sum = key => files.reduce((total, f) => total + f[key], 0).toLocaleString('en');
   const tiles = [['Files', files.length], ['Pages', sum('pages')],
     ['Read with OCR', sum('ocr_pages')], ['Passages', sum('chunks')]];
