@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0, 27 December 2026
+
+**Safer:** text that nobody can see on the page, such as white on white, is left out and named in a warning.
+A file from before is checked the next time it changes, or after deleting the index.
+
+**Easier to read:** the README has simple words, tables of the same width, and badges that are files here.
+
 ## 0.2.0, 26 December 2026
 
 **New:** the answer appears while it is written, and the sentence that proves it is marked on the page.
