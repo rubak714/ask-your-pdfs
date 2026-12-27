@@ -25,7 +25,7 @@ Many answers are already written down, in a manual, a contract or an old letter.
 them.** A normal search needs the exact word, and it cannot read a photo of a page. A chatbot is quick, but it
 often does not show where its answer comes from, and private files should not go to a stranger's computer.
 
-These are the people I have in mind:
+Four examples:
 
 <table>
 <tr><th width="200">Who</th><th width="320">The problem today</th><th width="320">What this helps with</th></tr>
@@ -98,7 +98,7 @@ More about it: [the parts](docs/ARCHITECTURE.md) and [six decisions, each with i
 
 ## 📊 Results, with their limits
 
-I wanted numbers, not a feeling. So the tool had to take an exam: a real manual with 1,125 pages, 30 questions with
+A good feeling is not enough. So the tool had to take an exam: a real manual with 1,125 pages, 30 questions with
 a known answer, and 8 questions the manual cannot answer.
 
 ![Four numbers and four charts about search, pieces of text, models and languages. The results page has the same numbers as tables](docs/diagrams/results.svg)
@@ -130,7 +130,7 @@ Every tool has one job. If I cannot say what a tool is for, it should not be her
 <table>
 <tr><th width="200">Tool</th><th width="320">Its job here</th><th width="320">Why this one</th></tr>
 <tr><td><a href="https://ollama.com">Ollama</a></td><td>Runs the language model on my computer.</td><td>No key, no costs, and no file leaves the house.</td></tr>
-<tr><td><a href="https://ollama.com/library/qwen3">Qwen3 4B</a></td><td>Reads five pieces of text and writes the answer.</td><td>The better of two models in my test, and it fits on a laptop.</td></tr>
+<tr><td><a href="https://ollama.com/library/qwen3">Qwen3 4B</a></td><td>Reads five pieces of text and writes the answer.</td><td>The better of two models in the test, and it fits on a laptop.</td></tr>
 <tr><td><a href="https://docs.trychroma.com/">Chroma</a></td><td>Finds text with the same meaning.</td><td>"Holiday" also finds "paid leave".</td></tr>
 <tr><td><a href="https://www.sqlite.org/fts5.html">SQLite</a></td><td>Finds the exact word.</td><td>A code like "E24" has no meaning, it is only a name.</td></tr>
 <tr><td><a href="https://github.com/RapidAI/RapidOCR">RapidOCR</a></td><td>Reads the words in a photo of a page.</td><td>It works without the internet.</td></tr>
@@ -217,7 +217,7 @@ These mistakes really happened in this project, and all of them are fixed. They 
 worked at once.
 
 <table>
-<tr><th width="200">What went wrong</th><th width="320">Why</th><th width="320">What I take from it</th></tr>
+<tr><th width="200">What went wrong</th><th width="320">Why</th><th width="320">The lesson</th></tr>
 <tr><td><a href="docs/incident-reports/01-the-wrong-page.md">A right answer showed the wrong page</a></td><td>The small model mixed up the numbers of its sources.</td><td>Check every source. Do not only trust it.</td></tr>
 <tr><td><a href="docs/incident-reports/02-the-missing-last-page.md">The last page did not exist</a></td><td>An empty page was not counted.</td><td>Test with ugly files, not only with nice ones.</td></tr>
 <tr><td><a href="docs/incident-reports/03-the-interrupted-file.md">A file could get lost</a></td><td>The old text was deleted before the new text was ready.</td><td>Do the slow work first. Change things last.</td></tr>
@@ -260,7 +260,7 @@ infrastructure. I say openly which part is mine and which is not.
 
 <table>
 <tr><th width="200">Part</th><th width="320">Who</th><th width="320">Proof</th></tr>
-<tr><td>The idea and the rules</td><td>🙋 Rubaiya</td><td>I chose the project and asked for local files, honest pages and this format.</td></tr>
+<tr><td>The idea and the rules</td><td>🙋 Rubaiya</td><td>I chose the project, and asked for honest credits and this format.</td></tr>
 <tr><td>The code, the tests and the texts</td><td>🤝 Claude</td><td><a href="https://github.com/rubak714/ask-your-pdfs/actions">Tests</a> and <a href="docs/results.md">results</a></td></tr>
 <tr><td>The measurements</td><td>🤝 Claude, on a cloud computer</td><td><a href="eval/results">Every answer is stored</a></td></tr>
 <tr><td>Running and checking it on my own laptop</td><td>🙋 Rubaiya, not done yet</td><td><a href="docs/LEARNING_JOURNAL.md">My learning journal</a></td></tr>
