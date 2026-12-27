@@ -48,11 +48,20 @@ def test_ligatures_are_spelled_out(monkeypatch):
         def extract_text(self):
             return "con\ufb01guration \ufb02ags for the o\ufb03cial server"
 
+    class Pictures(list):
+        def __init__(self):
+            super().__init__([None])
+
+        def close(self):
+            pass
+
     class Reader:
         is_encrypted = False
         pages = [Page()]
 
     monkeypatch.setattr(extract, "PdfReader", lambda path: Reader())
+    monkeypatch.setattr("pypdfium2.PdfDocument", lambda path: Pictures())
+    monkeypatch.setattr(extract, "hidden_text", lambda page: [])
     (page,) = read_pages("any.pdf")
     assert page.text == "configuration flags for the official server"
 

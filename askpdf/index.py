@@ -184,14 +184,17 @@ class Index:
 
     def add_file(
         self, path: Path, digest: str, progress: Progress = no_progress
-    ) -> tuple[int, int, int]:
+    ) -> tuple[int, int, int, dict[int, str]]:
         key = str(path)
         chunks: list[Chunk] = []
         pages = ocr_pages = 0
+        hidden = {}
         prefix = hashlib.sha256(key.encode()).hexdigest()[:12]
         for page in read_pages(path):
             pages += 1
             ocr_pages += page.ocr
+            if page.hidden:
+                hidden[page.number] = page.hidden
             for n, text in enumerate(split_text(page.text)):
                 chunks.append(
                     Chunk(
@@ -226,7 +229,7 @@ class Index:
                 "INSERT INTO files VALUES (?, ?, ?, ?, ?, ?)",
                 (key, path.name, digest, pages, ocr_pages, len(chunks)),
             )
-        return pages, ocr_pages, len(chunks)
+        return pages, ocr_pages, len(chunks), hidden
 
     def sync(
         self,
@@ -272,7 +275,7 @@ class Index:
                 log(f"copy     {path.name}: same as {Path(indexed[digest]).name}")
                 continue
             try:
-                pages, ocr_pages, count = self.add_file(path, digest, progress)
+                pages, ocr_pages, count, hidden = self.add_file(path, digest, progress)
             except Exception as error:
                 if isinstance(error, ModelError):
                     raise
@@ -284,6 +287,9 @@ class Index:
             indexed[digest] = str(path)
             scanned = f", {ocr_pages} read with OCR" if ocr_pages else ""
             log(f"indexed  {path.name}: {pages} pages{scanned}, {count} chunks")
+            for number, text in hidden.items():
+                short = text if len(text) <= 80 else f"{text[:80]}..."
+                log(f"hidden   {path.name}, page {number}: left out invisible text: {short}")
         return report
 
     # Searching

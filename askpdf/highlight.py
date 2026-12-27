@@ -5,7 +5,7 @@ from pathlib import Path
 import pypdfium2 as pdfium
 from PIL import Image, ImageChops, ImageDraw
 
-from .extract import LIGATURES, OCR_SCALE, ocr_lines
+from .extract import OCR_SCALE, letters, ocr_lines
 
 SCALE = 2
 YELLOW = (255, 221, 64)
@@ -13,19 +13,14 @@ YELLOW = (255, 221, 64)
 Box = tuple[float, float, float, float]  # left, top, right, bottom in pixels
 
 
-def _letters(text: str) -> str:
-    """Only letters and digits. Spaces and line breaks differ between PDF readers."""
-    return "".join(c for c in text.translate(LIGATURES).lower() if c.isalnum())
-
-
 def locate(units: list[tuple[str, Box]], passage: str) -> list[Box]:
     """The boxes of the units, characters or OCR lines, that together spell the passage."""
     text, owner = "", []
     for number, (content, _) in enumerate(units):
-        letters = _letters(content)
-        text += letters
-        owner += [number] * len(letters)
-    wanted = _letters(passage)
+        spelled = letters(content)
+        text += spelled
+        owner += [number] * len(spelled)
+    wanted = letters(passage)
     start = text.find(wanted) if wanted else -1
     if start < 0:
         return []
