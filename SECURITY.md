@@ -9,7 +9,8 @@ This tool reads private files, so this page says what protects them and what doe
 | A web page in another tab asks the local server | requests with a foreign host name are refused, so a domain that points to `127.0.0.1` gets nothing | [`test_answer.py`](tests/test_answer.py) |
 | A file name or an answer contains HTML | everything is inserted as text, never as HTML | by reading the code |
 | The page asks for any file on the disk | it can only name a place in the list of indexed files | [`test_answer.py`](tests/test_answer.py) |
-| A PDF gives orders to the model | only partly: the prompt says to ignore them, and [three of seven got through](docs/results.md) | [`try_injections.py`](scripts/try_injections.py) |
+| A PDF hides orders to the model in invisible text | such text is left out, and `askpdf index` prints it as a warning | [`test_hidden.py`](tests/test_hidden.py) |
+| A PDF gives orders in normal text | only partly: the prompt says to ignore them, and [three of seven got through](docs/results.md) | [`try_injections.py`](scripts/try_injections.py) |
 
 **Not protected:** the folder `.askpdf` holds the text of your files without encryption. Treat it like the
 files, and do not commit it. `.gitignore` leaves it out.

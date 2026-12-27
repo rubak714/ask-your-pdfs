@@ -7,7 +7,7 @@
 | Automatic tests | GitHub, Linux and Windows, Python 3.11 and 3.13 | [the latest runs](https://github.com/rubak714/ask-your-pdfs/actions) |
 | Exam with 76 answerable and unanswerable questions, two chat models | cloud Linux computer, 4 CPU cores, no graphics card | [results](results.md) |
 | German questions, two embedding models | same computer | [results](results.md#-what-happens-with-german-questions) |
-| Hidden orders in a PDF | same computer | [results](results.md#%EF%B8%8F-what-if-a-pdf-gives-orders) |
+| Orders in a PDF, hidden and printed | same computer | [results](results.md#%EF%B8%8F-what-if-a-pdf-gives-orders) |
 | Web page, light and dark, wide and narrow | Chrome on the same computer | screenshots in the [README](../README.md) |
 
 **Not tested:** `ollama pull`, because ollama.com could not be reached from the cloud computer. The same
@@ -23,7 +23,7 @@ askpdf index eval/corpus                          # about a quarter of an hour o
 askpdf eval eval/httpd-holdout.jsonl              # search only, a few seconds
 askpdf eval eval/httpd-holdout.jsonl --answers    # about 15 minutes on 4 CPU cores
 python scripts/try_ligatures.py                   # needs no model
-python scripts/try_injections.py                  # 2 to 3 minutes
+python scripts/try_injections.py                  # about 5 minutes
 ```
 
 Numbers move by a question or two between computers. The script

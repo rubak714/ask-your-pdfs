@@ -4,10 +4,11 @@
 
 - **Small models make mistakes.** About one in eight new questions had no right answer. That is why the
   page is shown.
-- **A document can give orders to the model.** Three of seven hidden texts got their word into the answer.
-  The right amount stayed in the answer each time, but one false "correction" made the model say that it
-  found nothing. All answers are in the [results](results.md). An answer is shown as plain text, so a
-  hidden order cannot open a link or run anything.
+- **A document can give orders to the model.** Text that nobody can see is left out, and none of seven hidden
+  orders worked. But three of the same seven worked when they were printed in normal letters. All answers are
+  in the [results](results.md). An answer is shown as plain text, so an order cannot open a link or run anything.
+- **Hiding can be done in smarter ways.** Tiny letters, pale grey on white and text beside the paper are not
+  recognised as hidden.
 - **A question about the whole file does not work.** "Summarise this contract" or "how often is X
   mentioned" would need every page, and the model gets five excerpts.
 - **It has no memory.** Every question stands alone, "and after that?" does not work.
@@ -20,7 +21,7 @@
 - OCR was tested with one clean printed scan. Handwriting and other alphabets were not tested.
 - A sentence that runs over a page break is cut in two.
 - The yellow mark ends at a full stop. A heading without one is marked together with the sentence after it.
-- German questions need [another embedding model](../README.md#-and-in-german), and the answer may still come in
+- German questions need [another embedding model](../README.md#-try-it-yourself), and the answer may still come in
   English.
 
 ## What the numbers do not show

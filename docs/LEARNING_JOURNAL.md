@@ -14,7 +14,7 @@ computer. No AI assistant may fill in an entry.
 | 5 | Ask something that is in none of the files | "I could not find that in your files." | not done yet | |
 | 6 | Index a PDF of my own and ask three questions whose answers I know | | not done yet | |
 | 7 | Find one wrong answer and explain it with `askpdf chunks` | | not done yet | |
-| 8 | `python scripts/try_injections.py` | about three of seven get through | not done yet | |
+| 8 | `python scripts/try_injections.py` | no hidden order works, about three of seven printed ones do | not done yet | |
 | 9 | The Apache manual: index, then `askpdf eval eval/httpd-holdout.jsonl` | the numbers of the [results page](results.md) | not done yet | |
 | 10 | Write ten questions about an own file and measure them | | not done yet | |
 

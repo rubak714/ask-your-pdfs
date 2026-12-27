@@ -25,7 +25,7 @@ Five questions that got an experiment instead of an opinion.
 | Does a file with joined letters like "ﬁ" ruin the keyword search? | surely, 2,810 times "ﬁle" in one manual | [hardly: 15 instead of 16 of 30 questions have the right page first](../scripts/try_ligatures.py) |
 | Is the bigger model much better? | yes, 27 against 21 | [maybe a little, 26 against 24 on new questions](incident-reports/04-the-flattering-exam.md) |
 | Can I ask an English manual in German? | yes, the model speaks German | [not with the default setting, the search fails first](results.md#-what-happens-with-german-questions) |
-| Can a PDF give orders? | no, the prompt forbids it | [yes, three of seven tricks worked](results.md#%EF%B8%8F-what-if-a-pdf-gives-orders) |
+| Can a PDF give orders? | no, the prompt forbids it | [yes, three of seven tricks worked. Hidden text is now left out, printed tricks still work](results.md#%EF%B8%8F-what-if-a-pdf-gives-orders) |
 
 The second one is my favourite kind of result: a good theory, fixed with one line of code, that turned
 out to matter much less than expected.
@@ -97,7 +97,7 @@ This tool would not be ready. This is the order in which it would have to grow u
 |---|---|---|
 | 1 | Decide who may read which file, and filter **before** the search | an intern asks about salaries and gets an answer |
 | 2 | Collect 100 real questions from real people | the exam was written by the one who built the tool |
-| 3 | Show hidden text in a PDF to the person who uploads it | orders to the model, white on white |
+| 3 | Let a person check files from strangers first | orders to the model, printed in normal letters |
 | 4 | Encrypt the index | one copied folder is the whole archive |
 | 5 | Note which version of a contract was read | a correct answer from an outdated file |
 | 6 | Only then buy a graphics card | fast wrong answers |
