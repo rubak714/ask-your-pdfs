@@ -25,7 +25,9 @@ def anchors(path):
 def test_every_link_in_the_documents_leads_somewhere():
     dead = []
     for doc in [*ROOT.glob("*.md"), *(ROOT / "docs").rglob("*.md")]:
-        for link in re.findall(r"\]\(([^)\s]+)\)", doc.read_text("utf-8")):
+        text = doc.read_text("utf-8")
+        links = re.findall(r"\]\(([^)\s]+)\)", text)
+        for link in links + re.findall(r'(?:href|src)="([^"]+)"', text):
             if "://" in link:
                 continue
             name, _, anchor = unquote(link).partition("#")
@@ -33,3 +35,18 @@ def test_every_link_in_the_documents_leads_somewhere():
             if not target.exists() or (anchor and anchor not in anchors(target)):
                 dead.append(f"{doc.name}: {link}")
     assert not dead
+
+
+def test_the_tables_of_the_readme_are_equally_wide():
+    text = (ROOT / "README.md").read_text("utf-8")
+    tables = re.findall(r"<table>\n<tr>(.+)</tr>", text)
+    assert tables
+    for head in tables:
+        assert sum(map(int, re.findall(r'<th width="(\d+)">', head))) == 840, head
+    assert "| ---" not in text and "|---" not in text
+
+
+def test_no_picture_in_the_readme_comes_from_another_website():
+    text = (ROOT / "README.md").read_text("utf-8")
+    pictures = re.findall(r"!\[[^\]]*\]\(([^)\s]+)\)", text)
+    assert [p for p in pictures if "://" in p and "github.com/rubak714" not in p] == []
