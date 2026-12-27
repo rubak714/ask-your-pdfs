@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="218" height="24" role="img" aria-label="Tested on: Linux and Windows">
+<title>Tested on: Linux and Windows</title>
+<rect width="218" height="24" rx="6" fill="#15803D"/>
+<path d="M6 0H81V24H6a6 6 0 0 1 -6 -6V6a6 6 0 0 1 6 -6z" fill="#334155"/>
+<g fill="#fff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">
+<text x="40.5" y="16" textLength="63">Tested on</text>
+<text x="149.5" y="16" font-weight="600" textLength="119">Linux and Windows</text>
+</g>
+</svg>
