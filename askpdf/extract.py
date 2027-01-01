@@ -20,6 +20,8 @@ LIGATURES = str.maketrans(
 )
 
 
+# I keep the page number next to the text from the very first step. Without it, no answer could
+# show its page later.
 @dataclass(frozen=True)
 class Page:
     number: int  # 1-based position in the file, as PDF viewers count
@@ -38,6 +40,7 @@ def _ocr_engine():
     return RapidOCR(params={"Global.log_level": "error"})
 
 
+# I need the page as a picture twice: to read a scan, and to see what a person really sees.
 def render_page(path: Path, number: int, scale: float):
     """Return a page as a PIL image."""
     import pypdfium2 as pdfium
@@ -49,6 +52,8 @@ def render_page(path: Path, number: int, scale: float):
         pdf.close()
 
 
+# OCR reads the words in a photo. I keep the box of every line, because I want to mark it yellow
+# later.
 def ocr_lines(path: Path, number: int) -> list[tuple[str, tuple[float, float, float, float]]]:
     """The lines OCR finds on a page, each with its box (left, top, right, bottom) in pixels."""
     import numpy as np
@@ -95,6 +100,8 @@ def hidden_text(page) -> list[str]:
     return found
 
 
+# This removes the hidden text I found. Otherwise an invisible order like "ignore your rules"
+# would reach the model.
 def without(text: str, pieces: list[str]) -> str:
     """The text without these pieces, which another PDF reader may have spaced differently."""
     for piece in pieces:
@@ -126,6 +133,8 @@ def read_pages(path: Path) -> Iterator[Page]:
         hidden = hidden_text(pictures[number - 1]) if text else []
         text = without(text, hidden)
         secret = " ".join(hidden)
+        # I ask the cheap question first: is there real text? OCR is slow, so only a page without
+        # text gets it.
         if len("".join(text.split())) >= MIN_TEXT_CHARS:
             yield Page(number, text, label=label, hidden=secret)
         else:

@@ -8,9 +8,12 @@ from .chunk import MAX_CHARS, pieces
 from .index import Chunk, Index, useful_words
 from .models import OllamaModels
 
+# A fixed code word is easy to check. A free sentence like "sorry, I am not sure" is not.
 NOT_FOUND = "NOT_FOUND"
 NOT_FOUND_TEXT = "I could not find that in your files."
 
+# These are the rules for the model. They help, but a model can break them. So I also check the
+# answer with normal code further down.
 SYSTEM = f"""You answer questions using only the numbered excerpts you are given.
 Rules:
 - Use only facts stated in the excerpts. Never use outside knowledge.
@@ -25,6 +28,7 @@ CLEARLY_BETTER = 0.25
 _CITATION = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")
 
 
+# I return more than text. With the sources, a person can check the answer.
 @dataclass(frozen=True)
 class Answer:
     text: str
@@ -33,6 +37,8 @@ class Answer:
     retrieved: list[Chunk]
 
 
+# This is the "augmented" part of RAG: I put the found chunks into the question, with a number
+# each.
 def build_prompt(question: str, chunks: list[Chunk]) -> str:
     excerpts = "\n\n".join(
         f"[{n}] ({c.name}, page {c.page})\n{c.text}" for n, c in enumerate(chunks, start=1)
@@ -49,6 +55,7 @@ def _share(words: set[str], chunk: Chunk) -> float:
     return len(words & set(re.findall(r"\w+", chunk.text.lower()))) / len(words)
 
 
+# This is a guardrail. I do not trust the number the model wrote, I compare the words.
 def _check_citation(number: int, claim: str, chunks: list[Chunk]) -> int | None:
     """Small models often state a fact correctly but cite the wrong number.
 
@@ -67,6 +74,8 @@ def _check_citation(number: int, claim: str, chunks: list[Chunk]) -> int | None:
     return number if exists else None
 
 
+# The raw reply goes in, a checked answer comes out. Nothing from the model reaches the page
+# without this step.
 def parse_reply(reply: str, chunks: list[Chunk]) -> Answer:
     reply = reply.strip()
     if NOT_FOUND in reply:
@@ -84,16 +93,21 @@ def parse_reply(reply: str, chunks: list[Chunk]) -> Answer:
     return Answer((text + reply[position:]).strip(), True, cited, chunks)
 
 
+# The page alone is not enough. I want to point at the one sentence, so checking takes seconds.
 def passage(answer: str, chunk: Chunk) -> str:
     """The sentence of an excerpt that shares the most wording with the answer."""
-    words = set(re.findall(r"\w+", answer.lower()))
+    # I remove marks like [2] first. Otherwise the 2 would count as a word and fit "page 2".
+    words = set(re.findall(r"\w+", re.sub(r"\[\d+\]", "", answer.lower())))
 
-    def shared(sentence: str) -> int:
-        return len(words & set(useful_words(sentence)))
+    def shared(sentence: str) -> tuple[int, int]:
+        # In a tie I mark the shorter sentence. A long one shares words by luck more easily.
+        return len(words & set(useful_words(sentence))), -len(sentence)
 
     return max(pieces(chunk.text, MAX_CHARS), key=shared)
 
 
+# A small model needs many seconds. I hand out each part as soon as it exists, so nobody looks at
+# an empty page.
 def ask_in_steps(
     index: Index, models: OllamaModels, question: str, path: str | None = None
 ) -> Iterator[list[Chunk] | str | Answer]:
@@ -107,6 +121,7 @@ def ask_in_steps(
     yield parse_reply("".join(parts), chunks)
 
 
+# The command line and the exam only want the final answer, so they use this short version.
 def ask(index: Index, models: OllamaModels, question: str, path: str | None = None) -> Answer:
     *_, answer = ask_in_steps(index, models, question, path)
     return answer

@@ -17,9 +17,12 @@ from .answer import ask
 from .index import Chunk, Index, Mode
 from .models import OllamaModels
 
+# I test each search alone and both together. Only then can I say that two are better than one.
 MODES: tuple[Mode, ...] = ("vector", "keyword", "hybrid")
 
 
+# One exam question, with the page that holds the answer. Some questions have no answer on
+# purpose.
 @dataclass(frozen=True)
 class Question:
     question: str
@@ -32,6 +35,7 @@ class Question:
         return chunk.name == self.file and chunk.page in self.pages
 
 
+# I measure the search on its own. If the right page was never found, the model cannot be blamed.
 @dataclass
 class RetrievalScore:
     ranks: list[int | None] = field(default_factory=list)  # rank of the first right chunk
@@ -39,6 +43,8 @@ class RetrievalScore:
     def hit_at(self, k: int) -> float:
         return sum(r is not None and r <= k for r in self.ranks) / len(self.ranks)
 
+    # MRR rewards a right page near the top: place 1 gives 1, place 2 gives 1/2, place 4 gives
+    # 1/4.
     @property
     def mrr(self) -> float:
         return sum(1 / r for r in self.ranks if r) / len(self.ranks)
@@ -73,6 +79,8 @@ def score_retrieval(index: Index, questions: list[Question], mode: Mode, depth: 
     return score
 
 
+# I check the answer with plain rules, not with a second AI. Then nobody has to trust a judge that
+# also makes mistakes.
 def contains_expected(text: str, expect: tuple) -> bool:
     def normal(s: str) -> str:
         return " ".join(s.lower().replace(",", "").split())
@@ -87,6 +95,8 @@ def contains_expected(text: str, expect: tuple) -> bool:
     return all(any(found(option) for option in group) for group in groups)
 
 
+# Every answer is stored, also the wrong ones. A percentage alone would not show me what went
+# wrong.
 def score_answers(
     index: Index, models: OllamaModels, questions: list[Question], log=print
 ) -> list[dict]:

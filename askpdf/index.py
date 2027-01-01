@@ -25,10 +25,13 @@ Mode = Literal["hybrid", "vector", "keyword"]
 
 BATCH = 32  # chunks per request to the embedding model
 STORE_BATCH = 1000  # Chroma refuses very large writes
+# More chunks would give the model more to read, but also more wrong text, and every answer would
+# take longer.
 TOP_K = 5  # chunks handed to the chat model for each question
 RRF_K = 60  # the usual constant for reciprocal rank fusion
 CANDIDATES = 30  # how deep each ranking goes before merging
 
+# Words like "the" are on every page. They say nothing about the right page, so I ignore them.
 _STOPWORDS = frozenset(
     "a an and any are as at be but by can do does did for from had has have how i if in into is it "
     "its me my of on or our should so than that the their them then there these they this to was "
@@ -59,10 +62,12 @@ def no_progress(name: str, done: int, total: int) -> None:
     pass
 
 
+# Asking an empty index would always give "not found". I say what is really wrong instead.
 class IndexNotReady(RuntimeError):
     """The index is missing, empty, or built with another embedding model."""
 
 
+# One piece of text with its file and its page. Every source in an answer is one of these.
 @dataclass(frozen=True)
 class Chunk:
     id: str
@@ -79,6 +84,7 @@ class Chunk:
         return f"page {self.page}{printed}"
 
 
+# I count what happened, so the person sees that a file was skipped and why.
 @dataclass
 class IndexReport:
     added: int = 0
@@ -88,6 +94,7 @@ class IndexReport:
     copies: int = 0
 
 
+# The fingerprint of a file. If it did not change, I can skip the slow work.
 def _sha256(path: Path) -> str:
     with path.open("rb") as handle:
         return hashlib.file_digest(handle, "sha256").hexdigest()
@@ -104,6 +111,8 @@ def keyword_query(question: str) -> str:
     return " OR ".join(f'"{w}"' for w in dict.fromkeys(useful_words(question)))
 
 
+# Why positions and not scores? The two searches count in different units, like metres and kilos.
+# A place in a list means the same in both. A chunk that is high in both lists wins.
 def merge_rankings(rankings: list[list[str]]) -> list[str]:
     """Reciprocal rank fusion: score by position only, so the two scales never mix."""
     scores: dict[str, float] = {}
@@ -113,6 +122,7 @@ def merge_rankings(rankings: list[list[str]]) -> list[str]:
     return sorted(scores, key=scores.__getitem__, reverse=True)
 
 
+# This class is the memory of the project. It reads files in, and it finds chunks again.
 class Index:
     def __init__(self, settings: Settings, models: OllamaModels):
         self.settings = settings
@@ -147,6 +157,8 @@ class Index:
 
     # Building
 
+    # Numbers from two embedding models cannot be compared. Mixed together, the search would be
+    # wrong without any error, so I stop early.
     def _check_model(self, claim: bool) -> None:
         with self._db() as db:
             row = db.execute("SELECT value FROM meta WHERE key = 'embed_model'").fetchone()
@@ -173,6 +185,7 @@ class Index:
             raise ValueError(f"'{name}' does not name exactly one file. Choose from: {names}")
         return (exact or rows)[0]["path"]
 
+    # A chunk lives in three places. I remove it from all three, or an old answer could come back.
     def remove_file(self, path: str) -> None:
         self.vectors.delete(where={"path": path})
         with self._db() as db:
@@ -268,6 +281,7 @@ class Index:
             if known.get(str(path)) == digest:
                 report.unchanged += 1
                 continue
+            # Five places go to the model. Two copies of one file would waste two of them.
             if digest in indexed:
                 # A copy would fill the few places in the answer with the same page twice.
                 self.remove_file(str(path))
@@ -294,6 +308,7 @@ class Index:
 
     # Searching
 
+    # Search 1, by meaning: "holiday" also finds "paid leave".
     def _vector_ids(self, question: str, path: str | None) -> list[str]:
         result = self.vectors.query(
             query_embeddings=[self.models.embed_query(question)],
@@ -303,6 +318,7 @@ class Index:
         )
         return result["ids"][0]
 
+    # Search 2, by word: a code like "E24" has no meaning, so here the exact word counts.
     def _keyword_ids(self, question: str, path: str | None) -> list[str]:
         query = keyword_query(question)
         if not query:
@@ -323,6 +339,8 @@ class Index:
         self._check_model(claim=False)
         if self.vectors.count() == 0:
             raise IndexNotReady("Nothing is indexed yet. Run: askpdf index path/to/your/pdfs")
+        # Both modes can run alone. I need that for the exam, to see whether two searches really
+        # beat one.
         rankings = []
         if mode in ("hybrid", "vector"):
             rankings.append(self._vector_ids(question, path))
