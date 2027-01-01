@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Two lists become one</title><desc id="d">The question: Which virtual host answers when none of the names match the request? By meaning the right page is second, by word it is third. Points are added: 1 divided by 62 plus 1 divided by 63 is 0.032. After merging the right page is first.</desc>
+<rect x="1" y="1" width="1198" height="518" rx="20" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="40" y="50" font-size="17" fill="#0F766E" font-weight="700" text-anchor="start">THE QUESTION</text>
+<text x="40" y="80" font-size="20" fill="#111827" font-weight="600" text-anchor="start">"Which virtual host answers when none of the names match the request?"</text>
+<text x="40" y="136" font-size="18" fill="#6D28D9" font-weight="700" text-anchor="start">Detective 1: meaning</text>
+<text x="40" y="160" font-size="14" fill="#475569" font-weight="400" text-anchor="start">looks for the same idea</text>
+<rect x="40" y="178" width="290" height="46" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="60" y="207" font-size="17" fill="#6D28D9" font-weight="700" text-anchor="start">1.</text>
+<text x="92" y="207" font-size="16" fill="#64748B" font-weight="400" text-anchor="start">another page</text>
+<rect x="40" y="236" width="290" height="46" rx="10" fill="#FDE68A" stroke="#B45309" stroke-width="2.5"/>
+<text x="60" y="265" font-size="17" fill="#6D28D9" font-weight="700" text-anchor="start">2.</text>
+<text x="92" y="265" font-size="16" fill="#111827" font-weight="700" text-anchor="start">the right page</text>
+<rect x="40" y="294" width="290" height="46" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="60" y="323" font-size="17" fill="#6D28D9" font-weight="700" text-anchor="start">3.</text>
+<text x="92" y="323" font-size="16" fill="#64748B" font-weight="400" text-anchor="start">another page</text>
+<rect x="40" y="352" width="290" height="46" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="60" y="381" font-size="17" fill="#6D28D9" font-weight="700" text-anchor="start">4.</text>
+<text x="92" y="381" font-size="16" fill="#64748B" font-weight="400" text-anchor="start">another page</text>
+<text x="365" y="136" font-size="18" fill="#1D4ED8" font-weight="700" text-anchor="start">Detective 2: words</text>
+<text x="365" y="160" font-size="14" fill="#475569" font-weight="400" text-anchor="start">looks for the same words</text>
+<rect x="365" y="178" width="290" height="46" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="385" y="207" font-size="17" fill="#1D4ED8" font-weight="700" text-anchor="start">1.</text>
+<text x="417" y="207" font-size="16" fill="#64748B" font-weight="400" text-anchor="start">another page</text>
+<rect x="365" y="236" width="290" height="46" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="385" y="265" font-size="17" fill="#1D4ED8" font-weight="700" text-anchor="start">2.</text>
+<text x="417" y="265" font-size="16" fill="#64748B" font-weight="400" text-anchor="start">another page</text>
+<rect x="365" y="294" width="290" height="46" rx="10" fill="#FDE68A" stroke="#B45309" stroke-width="2.5"/>
+<text x="385" y="323" font-size="17" fill="#1D4ED8" font-weight="700" text-anchor="start">3.</text>
+<text x="417" y="323" font-size="16" fill="#111827" font-weight="700" text-anchor="start">the right page</text>
+<rect x="365" y="352" width="290" height="46" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="385" y="381" font-size="17" fill="#1D4ED8" font-weight="700" text-anchor="start">4.</text>
+<text x="417" y="381" font-size="16" fill="#64748B" font-weight="400" text-anchor="start">another page</text>
+<text x="870" y="136" font-size="18" fill="#0F766E" font-weight="700" text-anchor="start">Both lists together</text>
+<text x="870" y="160" font-size="14" fill="#475569" font-weight="400" text-anchor="start">this goes to the model</text>
+<rect x="870" y="178" width="290" height="46" rx="10" fill="#FDE68A" stroke="#B45309" stroke-width="2.5"/>
+<text x="890" y="207" font-size="17" fill="#0F766E" font-weight="700" text-anchor="start">1.</text>
+<text x="922" y="207" font-size="16" fill="#111827" font-weight="700" text-anchor="start">the right page</text>
+<rect x="870" y="236" width="290" height="46" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="890" y="265" font-size="17" fill="#0F766E" font-weight="700" text-anchor="start">2.</text>
+<text x="922" y="265" font-size="16" fill="#64748B" font-weight="400" text-anchor="start">another page</text>
+<rect x="870" y="294" width="290" height="46" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="890" y="323" font-size="17" fill="#0F766E" font-weight="700" text-anchor="start">3.</text>
+<text x="922" y="323" font-size="16" fill="#64748B" font-weight="400" text-anchor="start">another page</text>
+<rect x="870" y="352" width="290" height="46" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="890" y="381" font-size="17" fill="#0F766E" font-weight="700" text-anchor="start">4.</text>
+<text x="922" y="381" font-size="16" fill="#64748B" font-weight="400" text-anchor="start">another page</text>
+<text x="762" y="232" font-size="15" fill="#6D28D9" font-weight="700" text-anchor="middle">1 / (60 + 2)</text>
+<text x="762" y="258" font-size="15" fill="#1D4ED8" font-weight="700" text-anchor="middle">+ 1 / (60 + 3)</text>
+<path d="M690 276H834" stroke="#334155" stroke-width="2"/><path d="M834 268l16 8l-16 8z" fill="#334155"/>
+<text x="762" y="306" font-size="17" fill="#111827" font-weight="700" text-anchor="middle">= 0.032 points</text>
+<text x="762" y="332" font-size="13.5" fill="#475569" font-weight="400" text-anchor="middle">for the right page</text>
+<rect x="40" y="430" width="1120" height="62" rx="12" fill="#E0F2F1" stroke="#0F766E"/>
+<text x="600" y="456" font-size="17" fill="#134E4A" font-weight="700" text-anchor="middle">A page that is first in only one list gets 1 / 61 = 0.016 points. That is half as much.</text>
+<text x="600" y="479" font-size="15" fill="#134E4A" font-weight="400" text-anchor="middle">Being quite good in both lists beats being the best in one.</text>
+</svg>

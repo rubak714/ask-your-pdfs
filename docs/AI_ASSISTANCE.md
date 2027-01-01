@@ -14,6 +14,8 @@ page separates what is mine, what is not, and what I still have to check.
 | Python code and tests | | Claude | they run on GitHub | not yet |
 | Test questions and measurements | | Claude, on a cloud Linux computer | stored in [`eval/results`](../eval/results) | not yet |
 | [Decisions](adr), [incident reports](incident-reports/README.md) and the other texts | | Claude, first version | links are tested | not yet |
+| Comments in the code, [AI lessons](AI_LESSONS.md), live demo | asked for them | Claude | links and tests | not yet |
+| [Three open decisions](MY_DECISIONS.md) | open | questions and numbers by Claude | | not yet |
 | [Runs on my own computer](LEARNING_JOURNAL.md) | open | steps by Claude | | not yet |
 
 "Not yet" is not modesty. It changes only when I have really read or run that part.
