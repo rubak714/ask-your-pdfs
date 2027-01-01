@@ -16,11 +16,13 @@ from .index import Index, IndexNotReady
 from .models import ModelError, OllamaModels
 
 
+# I limit the length, so one huge question cannot block the model.
 class AskBody(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
     file: int | None = None  # its place in the list of files, or None for all files
 
 
+# The app gets its index and models from outside. In a test I can hand in small fake ones.
 def create_app(index: Index, models: OllamaModels) -> FastAPI:
     app = FastAPI(title="Ask your PDFs", docs_url=None, redoc_url=None, openapi_url=None)
     # Refusing other host names stops a web page elsewhere from reaching this
@@ -41,6 +43,7 @@ def create_app(index: Index, models: OllamaModels) -> FastAPI:
         keys = ("name", "pages", "ocr_pages", "chunks")
         return [{key: row[key] for key in keys} for row in index.files()]
 
+    # The page sends a number, never a path. So nobody can ask for a file that is not in the list.
     def row_of(file: int) -> dict:
         rows = index.files()
         if not 0 <= file < len(rows):

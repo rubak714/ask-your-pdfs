@@ -6,14 +6,18 @@ import ollama
 
 from .config import Settings
 
+# The promise of this project is "no file leaves the computer". This list is how I check it.
 THIS_COMPUTER = {"127.0.0.1", "localhost", "::1", "0.0.0.0"}
 NUM_CTX = 4096  # room for five chunks, the instructions and the answer
 
 
+# I use my own error type, so the page can show one clear sentence instead of a long Python error.
 class ModelError(RuntimeError):
     """Ollama is not reachable, or a model has not been pulled."""
 
 
+# Everything that talks to a model goes through this class. So the tests can swap it for a fake,
+# and I have to check the privacy rule in one place only.
 class OllamaModels:
     def __init__(self, settings: Settings):
         self.settings = settings
@@ -34,6 +38,7 @@ class OllamaModels:
             self.document_prefix = "title: none | text: "
             self.query_prefix = "task: search result | query: "
 
+    # A beginner should read what to type next, not "404". That is the only job of this function.
     def _explain(self, error: Exception, model: str) -> ModelError:
         if isinstance(error, ollama.ResponseError) and error.status_code == 404:
             return ModelError(f"Model '{model}' is missing. Run: ollama pull {model}")
@@ -47,6 +52,8 @@ class OllamaModels:
         except (ollama.ResponseError, ConnectionError) as error:
             raise self._explain(error, "") from error
 
+    # An embedding is a long list of numbers that stands for the meaning of a text. Texts with a
+    # similar meaning get similar numbers, so I can search by meaning.
     def _embed(self, texts: list[str]) -> list[list[float]]:
         model = self.settings.embed_model
         try:
@@ -54,6 +61,8 @@ class OllamaModels:
         except (ollama.ResponseError, ConnectionError) as error:
             raise self._explain(error, model) from error
 
+    # Pages and questions get different prefixes, because the model was trained that way. That is
+    # why there are two functions.
     def embed_documents(self, texts: list[str]) -> list[list[float]]:
         return self._embed([self.document_prefix + t for t in texts])
 
@@ -70,6 +79,8 @@ class OllamaModels:
                     {"role": "system", "content": system},
                     {"role": "user", "content": user},
                 ],
+                # Temperature 0 means: take the most likely word, do not play. With a fixed seed,
+                # the same question gives the same answer, and I can measure it.
                 options={"temperature": 0, "seed": 1, "num_ctx": NUM_CTX},
                 stream=True,
             ):

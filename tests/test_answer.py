@@ -144,3 +144,13 @@ def test_steps_come_in_order(index, models, folder):
     assert first[0].page == 4
     assert "".join(middle) == models.reply
     assert last.cited == [first[0]]
+
+
+def test_the_number_of_a_source_does_not_choose_the_sentence():
+    text = (
+        "Handbook, page 2 Full-time staff get 29 days of paid leave per calendar year. "
+        "Unused days move into the next year. They expire on 31 March."
+    )
+    chunk = Chunk("", "", "handbook.pdf", 2, text)
+    answer = "Leave days left over from last year expire on 31 March [2]."
+    assert passage(answer, chunk) == "They expire on 31 March."

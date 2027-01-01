@@ -13,6 +13,8 @@ YELLOW = (255, 221, 64)
 Box = tuple[float, float, float, float]  # left, top, right, bottom in pixels
 
 
+# The passage comes from one PDF reader and the boxes from another. I compare only letters and
+# digits, because the two do not agree on spaces.
 def locate(units: list[tuple[str, Box]], passage: str) -> list[Box]:
     """The boxes of the units, characters or OCR lines, that together spell the passage."""
     text, owner = "", []
@@ -27,6 +29,7 @@ def locate(units: list[tuple[str, Box]], passage: str) -> list[Box]:
     return [units[n][1] for n in dict.fromkeys(owner[start : start + len(wanted)])]
 
 
+# Without this, every letter would get its own small yellow box.
 def join_lines(boxes: list[Box]) -> list[Box]:
     """Join neighbouring characters into one bar per line."""
     lines: list[Box] = []
@@ -63,6 +66,7 @@ def page_with_passage(path: Path, number: int, passage: str) -> Image.Image:
         units = _text_units(page, bitmap) if passage else []
     finally:
         pdf.close()
+    # No characters means the page is a photo. Then I ask OCR where the words are.
     if passage and not units:
         shrink = SCALE / OCR_SCALE
         units = [(t, tuple(v * shrink for v in box)) for t, box in ocr_lines(path, number)]
