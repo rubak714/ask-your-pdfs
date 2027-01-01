@@ -3,6 +3,10 @@
 **Ask your own PDFs a question. Get the answer, and see the sentence marked in yellow on its page.**
 Everything runs on your own computer. No upload, no key, no costs.
 
+**[▶️ Open the live demo](https://rubak714.github.io/demo/ask-your-pdfs/)** · [🎓 The AI ideas in simple words](docs/AI_LESSONS.md) · [📊 Results](docs/results.md)
+
+The demo needs no installation. It shows recorded answers of the real model about three invented files.
+
 [![CI](https://github.com/rubak714/ask-your-pdfs/actions/workflows/ci.yml/badge.svg)](https://github.com/rubak714/ask-your-pdfs/actions/workflows/ci.yml)
 ![Python 3.11 or newer](docs/badges/python.svg)
 ![Ollama on this computer](docs/badges/ollama.svg)
@@ -95,6 +99,24 @@ There are two parts. First the files are read, once. Then every question goes fr
 5. **Show.** It paints the sentence yellow.
 
 More about it: [the parts](docs/ARCHITECTURE.md) and [six decisions, each with its price](docs/adr).
+
+## 🧠 The AI ideas inside
+
+This project is a **RAG** system: the model looks things up first, and then answers. Here is one of its ideas. Neither
+search put the right page on top, and both together did:
+
+![A real question from the exam: the right page is second in the search by meaning and third in the search by word. After merging it is first](docs/diagrams/two-lists.svg)
+
+<table>
+<tr><th width="200">Idea</th><th width="320">In simple words</th><th width="320">Read more</th></tr>
+<tr><td>RAG</td><td>An exam with an open book.</td><td><a href="docs/AI_LESSONS.md#1-rag-an-exam-with-an-open-book">Lesson 1</a></td></tr>
+<tr><td>Embeddings</td><td>A map where similar meanings live close together.</td><td><a href="docs/AI_LESSONS.md#3-embeddings-a-map-of-meaning">Lesson 3</a></td></tr>
+<tr><td>Hybrid search</td><td>Two detectives compare their lists.</td><td><a href="docs/AI_LESSONS.md#4-hybrid-search-two-detectives">Lesson 4</a></td></tr>
+<tr><td>Guardrails</td><td>Normal code checks what the model wrote.</td><td><a href="docs/AI_LESSONS.md#6-guardrails-do-not-trust-check">Lesson 6</a></td></tr>
+<tr><td>Evals</td><td>A driving test for the AI, after every change.</td><td><a href="docs/AI_LESSONS.md#7-evals-an-exam-for-the-ai">Lesson 7</a></td></tr>
+</table>
+
+Each lesson ends with an interview question and a short answer.
 
 ## 📊 Results, with their limits
 
@@ -207,6 +229,8 @@ askpdf index ~/Documents/manuals
 pip install -e ".[dev]"
 pytest                             # needs no model
 python scripts/try_injections.py   # puts orders into a PDF, needs both models
+python scripts/compare_runs.py eval/results/llama3.2-3b/samples.json eval/results/qwen3-4b/samples.json
+python scripts/build_demo.py build/demo  # the web page of the live demo
 ```
 
 </details>
@@ -231,6 +255,7 @@ The longer story, with the wrong turns: [Engineering Footprints](docs/FOOTPRINTS
 
 ## 🚧 What is left
 
+- **My decisions:** three open questions about models and safety, [with the numbers](docs/MY_DECISIONS.md).
 - **My part:** run it on my laptop, test it with files of my own, and explain one wrong answer.
 - **It cannot sum up a whole file.** It only sees five pieces of text at a time.
 - **It forgets.** Every question starts from zero, so "and after that?" does not work.
@@ -263,6 +288,7 @@ infrastructure. I say openly which part is mine and which is not.
 <tr><td>The idea and the rules</td><td>🙋 Rubaiya</td><td>I chose the project, and asked for honest credits and this format.</td></tr>
 <tr><td>The code, the tests and the texts</td><td>🤝 Claude</td><td><a href="https://github.com/rubak714/ask-your-pdfs/actions">Tests</a> and <a href="docs/results.md">results</a></td></tr>
 <tr><td>The measurements</td><td>🤝 Claude, on a cloud computer</td><td><a href="eval/results">Every answer is stored</a></td></tr>
+<tr><td>Three open choices, with a reason</td><td>🙋 Rubaiya, not done yet</td><td><a href="docs/MY_DECISIONS.md">My decisions</a></td></tr>
 <tr><td>Running and checking it on my own laptop</td><td>🙋 Rubaiya, not done yet</td><td><a href="docs/LEARNING_JOURNAL.md">My learning journal</a></td></tr>
 </table>
 

@@ -72,4 +72,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - A change to chunking, search or the prompt needs a new run of `askpdf eval` (see `eval/`), then `python scripts/report.py`, which
   writes the numbers into the README and `docs/results.md`. Never type a number there by hand.
 - Chunks must never cross a page boundary. The page in a citation depends on it.
+- Rubaiya learns from this code. Comments say why a part is there, in simple words and as "I". They never claim that Rubaiya
+  typed the code.
+- Never fill in `docs/MY_DECISIONS.md` or `docs/LEARNING_JOURNAL.md`. Only Rubaiya does.
 - Nothing may send file contents or questions off the computer.
